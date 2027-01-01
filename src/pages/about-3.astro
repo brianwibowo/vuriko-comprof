@@ -2,31 +2,65 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Intro from '../components/Intro.astro';
 import ContactCTA from '../components/ContactCTA.astro';
+import SwapLabel from '../components/SwapLabel.astro';
 import { technologies } from '../data/services';
-import { projectPath } from '../data/studio';
+import { number, projectPath } from '../data/studio';
+import { projects } from '../data/projects';
 const description = 'Kami memilih teknologi berdasarkan perangkat pengguna, sistem yang sudah tersedia, dan kemampuan tim Anda untuk merawat aplikasi setelah serah terima.';
 ---
 <BaseLayout title="Teknologi dan keahlian" description={description}>
   <Intro label="Keahlian" title="Teknologi yang kami gunakan" description={description} />
-  <section class="wrap-v section-v">
-    <div class="section-heading"><h2>Bidang pengembangan</h2></div>
-    <div class="cards-v">
-      {technologies.map(area=><article class="entry-v">
-        <h3>{area.name}</h3>
-        <p>{area.description}</p>
-        <strong>{area.tools.join(' · ')}</strong>
-      </article>)}
+  <div class="at-banner-thumb overflow-hidden scale-up-img">
+    <img class="img-cover scale-up studio-light" data-speed=".4" src="/assets/imgs/pages/img-87.webp" alt="" width="822" height="674" />
+  </div>
+  <section class="container pt-100 pb-100">
+    <div class="row gx-4 gx-md-5 gy-5">
+      <div class="col-lg-4">
+        <h2 class="h3 reveal-text mb-30">Bidang pengembangan</h2>
+        <a class="at-btn" href="/services-1/"><SwapLabel label="Layanan kami" /></a>
+      </div>
+      <div class="col-lg-8 ms-lg-auto block-journey">
+        <div class="journey-list-wrap">
+          <div class="journey-list-line" aria-hidden="true"></div>
+          <ul class="journey-list">
+            {technologies.map((area,i) => (
+              <li class="journey-list__item border-bottom-100 at_fade_anim" data-fade-from="bottom">
+                <span class="journey-list__date neutral-900">[{number(i+1)}]</span>
+                <div class="journey-list__body">
+                  <h3 class="h6 journey-list__title neutral-900">{area.name}</h3>
+                  <p class="journey-list__desc neutral-500 mb-3">{area.description}</p>
+                  <ul class="d-flex flex-wrap gap-2 list-unstyled">
+                    {area.tools.map(tool => <li class="rounded-pill border-100 neutral-900 fw-500 px-3 py-1">{tool}</li>)}
+                  </ul>
+                </div>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </div>
     </div>
   </section>
-  <section class="soft-v">
-    <div class="wrap-v section-v split-v">
-      <span class="eyebrow">Contoh penerapan</span>
-      <div>
-        <h2>Perangkat tabungan yang terhubung ke web</h2>
-        <p>Di PlayFunBox, perangkat mengirim data setoran ke aplikasi. Anak bisa melihat riwayat tabungannya lewat web. Sistem ini memadukan Next.js, Express.js, PostgreSQL, dan perangkat IoT.</p>
-        <a class="link-v" href={projectPath(2)}>Lihat PlayFunBox <i class="fa-regular fa-arrow-up-right"></i></a>
+  <section class="sec-2-about pt-120 pb-120 bg-neutral-50">
+    <div class="container">
+      <div class="row align-items-center gy-5">
+        <div class="col-lg-4 offset-lg-1 order-lg-1 order-2">
+          <div class="anim-zoomin">
+            <img class="w-100 rounded-4" src={projects[1].image} alt={projects[1].alt} width="314" height="357" loading="lazy" />
+          </div>
+        </div>
+        <div class="col-lg-6 ms-auto order-lg-2 order-1">
+          <span class="at-btn common-black text-uppercase bg-transparent p-0 mb-10"><SwapLabel label="Contoh penerapan" /></span>
+          <h2 class="h3 reveal-text mb-30">Perangkat tabungan yang terhubung ke web</h2>
+          <p class="fz-font-lg mb-30">Di PlayFunBox, perangkat mengirim data setoran ke aplikasi. Anak bisa melihat riwayat tabungannya lewat web. Sistem ini memadukan Next.js, Express.js, PostgreSQL, dan perangkat IoT.</p>
+          <a class="at-btn" href={projectPath(2)}><SwapLabel label="Lihat PlayFunBox" /></a>
+        </div>
       </div>
     </div>
   </section>
   <ContactCTA />
 </BaseLayout>
+<style>
+  .journey-list .journey-list__item { grid-template-columns: auto minmax(0, 1fr); }
+  .journey-list .journey-list__body { max-width: none; }
+  .journey-list .journey-list__desc { color: var(--at-neutral-500); font-size: 1rem; }
+</style>

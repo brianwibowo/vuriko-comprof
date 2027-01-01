@@ -1,23 +1,90 @@
 ---
+import SwapLabel from './SwapLabel.astro';
 import { services } from '../data/services';
-import { number, servicePath } from '../data/studio';
+import { facts, number, servicePath } from '../data/studio';
 
-interface Props {
-  ids?: number[];
-}
-
+interface Props { ids?: number[] }
 const { ids = services.map((_, index) => index + 1) } = Astro.props;
+const images = [5, 6, 7, 8, 9, 10, 98, 97];
+const items = ids.map(id => ({
+  ...services[id - 1],
+  id,
+  image: `/assets/imgs/pages/img-${images[id - 1]}.webp`,
+  thumb: `/assets/imgs/pages/img-${images[id - 1]}${id <= 6 ? '-sm' : ''}.webp`,
+}));
+const [count, label] = facts[0];
 ---
-<div class="service-list">
-  {ids.map(id => {
-    const service = services[id - 1];
-    return (
-      <a href={servicePath(service.slug)}>
-        <span class="num-v">{number(id)}</span>
-        <h3>{service.name}</h3>
-        <p>{service.summary}</p>
-        <i class="fa-regular fa-arrow-up-right" aria-hidden="true"></i>
-      </a>
-    );
-  })}
-</div>
+<section class="at-service-area at-panel-pin-area pt-120 pb-120" aria-labelledby="layanan">
+  <div class="container">
+    <div class="row">
+      <div class="col-12">
+        <div class="at-service-subtitle-wrap at-about-border d-flex justify-content-between gap-3 mb-50">
+          <h2 id="layanan" class="mb-10">
+            <a href="/services-1/" class="at-btn common-black text-uppercase bg-transparent rounded-0 p-0">
+              <SwapLabel label="Layanan kami" />
+            </a>
+          </h2>
+          <span class="fs-font-md fw-500 text-decoration-underline">Sejak 2024</span>
+        </div>
+      </div>
+      <div class="col-lg-4 mb-40">
+        <div class="at-service-content mr-60 mt-20">
+          <div class="at-service-sales-wrap at-panel-pin fix p-relative">
+            <div class="at-service-img-wrapper image-container" aria-hidden="true">
+              {items.map(service => (
+                <div class="hover-image">
+                  <img class="thumb" src={service.image} alt="" width="537" height="410" loading="lazy" decoding="async" />
+                </div>
+              ))}
+            </div>
+            <div class="h5 fw-600 mb-0 mt-10" aria-hidden="true"><span class="odometer" data-count={parseInt(count,10)}>{parseInt(count,10)}</span>+</div>
+            <span class="fz-font-lg neutral-500 fw-500"><span class="visually-hidden">{count} </span>{label}</span>
+          </div>
+        </div>
+      </div>
+      <div class="col-xxl-7 ms-auto col-lg-8 mb-40">
+        <div class="at-service-list-wrap">
+          {items.map(service => (
+            <a class="d-block service-link" href={servicePath(service.slug)}>
+              <div class="at-service-item service-item">
+                <div class="count"><span class="number">[{number(service.id)}]</span></div>
+                <div class="content">
+                  <h3 class="title">{service.name}</h3>
+                  <p class="text">{service.summary}</p>
+                </div>
+                <div class="thumb anim-zoomin">
+                  <img src={service.thumb} alt="" width="190" height="115" loading="lazy" decoding="async" />
+                </div>
+              </div>
+            </a>
+          ))}
+          <div class="at-service-btn pt-30">
+            <a class="at-btn" href="/about-3/">
+              <SwapLabel label="Teknologi yang kami gunakan" />
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+<style>
+  #layanan { font-size: 16px; line-height: 1; letter-spacing: normal; }
+  .at-service-btn a { text-transform: none; }
+  .hover-image:first-child { z-index: 1; }
+  .at-service-item { grid-template-columns: auto minmax(0,1fr) minmax(18%,29%); column-gap: clamp(14px,2vw,30px); }
+  .at-service-item .content .title { font-size: clamp(30px,2.8vw,50px); line-height: 1.05; letter-spacing: -.05em; overflow-wrap: anywhere; opacity: .65; }
+  .at-service-item .content .text { overflow: hidden; }
+  .at-service-item .thumb img { aspect-ratio: 190/115; height: auto; }
+  .service-link:is(:hover,:focus-visible) .at-service-item :is(.title,.number) { opacity: 1; }
+  .service-link:is(:hover,:focus-visible) .at-service-item .content .text { opacity: 1; max-height: 16em; margin-top: 12px; }
+  @media (hover: none), (max-width: 991px) {
+    .at-service-item .content .title, .at-service-item .number { opacity: 1; }
+    .at-service-item .content .text { opacity: 1; max-height: none; margin-top: 12px; }
+  }
+  @media (max-width: 767px) {
+    .at-service-item { grid-template-columns: 1fr auto; }
+    .at-service-item .thumb { max-width: 110px; }
+    .at-service-item .content { grid-column: 1/-1; grid-row: 2; }
+  }
+</style>

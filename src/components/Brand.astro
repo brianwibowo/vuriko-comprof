@@ -1,7 +1,18 @@
-<a class="brand-v" href="/" aria-label="Vuriko Studio, beranda">
-  <svg width="40" height="34" viewBox="0 0 80 67" fill="none" aria-hidden="true">
-    <path fill="#57d8ff" d="M59 1h21L48 62c-4 7-12 7-16 0l-3-6Z" />
-    <path fill="currentColor" d="M0 1h21l27 50c4 8 0 15-8 15-3 0-6-1-8-5Z" />
-  </svg>
-  <span>Vuriko <strong>Studio</strong></span>
+---
+interface Props { light?: boolean }
+const { light = false } = Astro.props;
+---
+<a href="/" aria-label="Vuriko Studio, beranda">
+  <img
+    data-width="30"
+    width="30"
+    height="33"
+    src={light ? '/assets/imgs/template/logo/favicon-dark.svg' : '/assets/imgs/template/logo/favicon.svg'}
+    alt=""
+  />
+  <span class:list={['h6 fw-700 fz-24 mb-0', { 'text-white': light }]}>Vuriko</span>
 </a>
+
+<style>
+  :global([data-bs-theme=dark] .at-header-logo.changeless) img { filter: none; }
+</style>

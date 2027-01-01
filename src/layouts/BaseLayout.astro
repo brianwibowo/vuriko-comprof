@@ -15,11 +15,45 @@ interface Props {
   noindex?: boolean;
   canonicalPath?: string;
 }
-const { title, description, styles = [], scripts = [], theme = 'light', bodyClass,
+const { title, description, styles: extraStyles = [], scripts: extraScripts = [], theme = 'light', bodyClass,
   image = '/profil/vuriko.jpg', immersive, noindex, canonicalPath } = Astro.props;
 const site = Astro.site ?? new URL('https://vuriko.id/');
 const canonical = new URL(canonicalPath || Astro.url.pathname,site);
 const fullTitle = title.includes('Vuriko Studio') ? title : title + ' — Vuriko Studio';
+const home = Astro.url.pathname === "/";
+const styles = [
+  '/assets/css/vendors/carouselTicker.css',
+  '/assets/css/vendors/bootstrap.min.css',
+  '/assets/css/vendors/swiper-bundle.min.css',
+  '/assets/css/vendors/nice-select.css',
+  '/assets/css/vendors/font-awesome-pro.css',
+  '/assets/css/vendors/magnific-popup.css',
+  '/assets/css/vendors/odometer.css',
+  '/assets/css/vendors/spacing.css',
+  '/assets/css/main.css',
+  ...extraStyles,
+];
+const scripts = [
+  '/assets/js/vendors/color-modes.js',
+  '/assets/js/vendors/jquery-3.7.1.min.js',
+  '/assets/js/vendors/plugin.js',
+  '/assets/js/vendors/bootstrap.min.js',
+  '/assets/js/vendors/swiper-bundle.min.js',
+  '/assets/js/vendors/jquery.carouselTicker.min.js',
+  '/assets/js/vendors/jquery.magnific-popup.min.js',
+  '/assets/js/vendors/jquery.odometer.min.js',
+  '/assets/js/vendors/jquery.appear.js',
+  '/assets/js/vendors/jquery.elevatezoom.js',
+  '/assets/js/vendors/nice-select.js',
+  '/assets/js/vendors/parallax.js',
+  '/assets/js/vendors/ripple-2.js',
+  '/assets/js/vendors/imagesloaded-pkgd.js',
+  '/assets/js/vendors/isotope.pkgd.min.js',
+  '/assets/js/vendors/image-hover-effects.js',
+  '/assets/js/at-cursor.js',
+  '/assets/js/main.js',
+  ...extraScripts,
+];
 const organization = {
   '@context':'https://schema.org', '@type':'Organization', name:'Vuriko Studio',
   legalName: studio.legalName, url:site.href, logo:new URL('/profil/logo.png',site).href,
@@ -50,15 +84,31 @@ const organization = {
         if (theme === 'dark' || theme === 'light') document.documentElement.dataset.bsTheme = theme;
       } catch {}
     </script>
-    {styles.map(href => <link rel="stylesheet" href={href} />)}
-    <link rel="stylesheet" href="/assets/css/vendors/font-awesome-pro.css" />
-    <link rel="stylesheet" href="/profil/site.css" />
+    {[...new Set(styles)].map(href => <link rel="stylesheet" href={href} />)}
+    <link rel="stylesheet" href="/profil/site.css?v=2" />
   </head>
-  <body id="atas" class:list={[bodyClass, immersive ? 'immersive-v' : 'profile-v']}>
+  <body id="atas" class:list={['at-magic-cursor', bodyClass, { 'immersive-v': immersive }]}>
     <a class="skip-v" href="#main">Lewati ke konten</a>
     <Header />
-    {immersive ? <slot /> : <main id="main"><slot /></main>}
-    {!immersive && <Footer />}
-    {scripts.map(src => <script src={src} is:inline defer></script>)}
+    <div class="px-blur-bottom" aria-hidden="true"></div>
+    <div id="magic-cursor" class="cursor-black-bg" aria-hidden="true"><div id="ball"></div></div>
+    {immersive ? <slot /> : (
+      <div id="smooth-wrapper">
+        <div id="smooth-content" class:list={{ 'z-index-3': !home }}>
+          <main id="main" class:list={['bg-neutral-0', { 'profile-v': !home }]}><slot /></main>
+          <Footer />
+        </div>
+      </div>
+    )}
+    <div class="back-to-top-wrapper">
+      <button id="back_to_top" type="button" class="back-to-top-btn" aria-label="Kembali ke atas">
+        <svg width="12" height="7" viewBox="0 0 12 7" fill="none" aria-hidden="true">
+          <path d="M11 6L6 1L1 6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+        </svg>
+      </button>
+    </div>
+    {scripts.map(src => src.endsWith('color-modes.js')
+      ? <script src={src} is:inline></script>
+      : <script src={src} is:inline defer></script>)}
   </body>
 </html>

@@ -1,12 +1,55 @@
 ---
 import { steps } from '../data/services';
 import { number } from '../data/studio';
+const images = [117, 110, 97, 118, 98, 119];
 ---
-<ol class="cards-v">
-  {steps.map((step,i)=><li class="entry-v">
-    <span class="num-v">{number(i+1)}</span>
-    <h3>{step.name}</h3>
-    <p>{step.description}</p>
-    <p><strong>Hasil</strong> &nbsp; {step.outcome}</p>
-  </li>)}
-</ol>
+<section class="sec-2-about p-relative bg-neutral-50 pb-100">
+  <div class="container section-fix sec-6-home-11__layout">
+    <h2 class="section-title-pin h3 reveal-text mb-40">Enam tahap pengembangan</h2>
+    <div class="scroll-section vertical-section process-scroll">
+      <div class="wrapper">
+        <ol class="list list-unstyled">
+          {steps.map((step,i) => (
+            <li class="item">
+              <div class="process-card h-100">
+                <div class="row gy-4 gx-xxl-5 align-items-center">
+                  <div class="col-xxl-4 col-lg-5 order-lg-1 order-2">
+                    <div class="process-card__img-wrap rounded-3 overflow-hidden">
+                      <img class="img-cover" src={`/assets/imgs/pages/img-${images[i]}.webp`} alt="" loading="lazy" decoding="async" />
+                    </div>
+                  </div>
+                  <div class="col-xxl-8 col-lg-7 order-lg-2 order-1">
+                    <div class="process-card__content">
+                      <div class="process-card__header">
+                        <h3 class="h5 process-card__title">{number(i+1)}. {step.name}</h3>
+                      </div>
+                      <p class="process-card__desc">{step.description}</p>
+                      <p class="process-card__meta mb-0">
+                        <strong class="process-card__meta-text">Hasil</strong>
+                        <span class="process-card__meta-label">{step.outcome}</span>
+                      </p>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </li>
+          ))}
+        </ol>
+      </div>
+    </div>
+  </div>
+</section>
+<style>
+  .section-fix { padding-top: clamp(64px,13vh,140px); }
+  .process-scroll .process-card__img-wrap { height: clamp(220px,37vh,420px); }
+  .process-scroll .process-card__desc { max-width: none; }
+  .process-scroll .list { display: grid; gap: 1rem; }
+  .process-scroll .list .item { position: relative; height: auto; min-height: 0; }
+  @media (min-width: 992px) {
+    .process-scroll .list { overflow: hidden; }
+    .process-scroll .list:has(.item[style]) .item { grid-area: 1/1; }
+  }
+  @media (max-width: 991px) {
+    .process-scroll .process-card__img-wrap { width: 100%; height: auto; aspect-ratio: 16/9; }
+  }
+</style>

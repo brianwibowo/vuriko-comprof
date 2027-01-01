@@ -1,6 +1,6 @@
 export const studio = {
   legalName: 'PT VURIKO DEVELOPER STUDIO',
-  founder: 'Apriansyah Wibowo, S.Pd.',
+  founder: 'Apriansyah Wibowo',
   phone: '0812-2898-4691',
   whatsapp: 'https://wa.me/6281228984691',
   email: 'wibowo.work12@gmail.com',

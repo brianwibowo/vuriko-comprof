@@ -20,11 +20,23 @@ const title = category === 'Semua' ? 'Portofolio proyek' : 'Portofolio · '+cate
 ---
 <BaseLayout title={title} description={descriptions[category]}>
   <Intro label="Karya dan pengalaman" title={title} description={descriptions[category]} />
-  <section class="wrap-v section-v">
-    <nav class="tabs-v" aria-label="Bidang proyek">
-      {categories.map((label,i)=><a href={'/portfolio-'+(i+1)+'/'} aria-current={category===label?'page':undefined}>{label}</a>)}
-    </nav>
-    <ProjectGrid ids={ids} />
+  <section class="sec-1-portfolio-1 overflow-hidden pb-110 border-bottom-100" aria-label="Daftar proyek">
+    <div class="container position-relative">
+      {/* Keep real category URLs. The template's .filter-portfolio handler cancels navigation. */}
+      <nav class="d-flex flex-wrap align-items-center gap-2 pb-30 at_fade_anim" aria-label="Bidang proyek">
+        {categories.map((label,i) => (
+          <a class:list={['at-btn filter-btn btn-sm', { active: category === label }]}
+            href={`/portfolio-${i+1}/`} aria-current={category === label ? 'page' : undefined}>
+            <span>
+              <span class="text-1">{label}</span>
+              <span class="text-2" aria-hidden="true">{label}</span>
+            </span>
+          </a>
+        ))}
+      </nav>
+      <h2 class="visually-hidden">Daftar proyek</h2>
+      <ProjectGrid ids={ids} />
+    </div>
   </section>
   <ContactCTA />
 </BaseLayout>

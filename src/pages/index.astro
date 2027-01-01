@@ -1,90 +1,30 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
-import ContactCTA from '../components/ContactCTA.astro';
-import ProjectGrid from '../components/ProjectGrid.astro';
+import HomeHero from '../components/HomeHero.astro';
+import HomeAbout from '../components/HomeAbout.astro';
+import HomeTicker from '../components/HomeTicker.astro';
 import ServiceList from '../components/ServiceList.astro';
+import HomeWork from '../components/HomeWork.astro';
+import HomeProcess from '../components/HomeProcess.astro';
+import HomeTesting from '../components/HomeTesting.astro';
 import Stats from '../components/Stats.astro';
-import { steps } from '../data/services';
-import { studio, number } from '../data/studio';
+import HomeTeam from '../components/HomeTeam.astro';
+import HomeQuestions from '../components/HomeQuestions.astro';
+import ContactCTA from '../components/ContactCTA.astro';
+import { studio } from '../data/studio';
+import { technologies } from '../data/services';
 ---
 <BaseLayout title="Vuriko Studio — Pengembangan Perangkat Lunak di Semarang" description={studio.overview}>
-  <section class="hero-v">
-    <img class="cover-v" src="/profil/vuriko.jpg" width="1333" height="805" alt="" fetchpriority="high" />
-    <div class="wrap-v">
-      <div class="lead-v">
-        <span class="eyebrow">Vuriko Studio &nbsp; / &nbsp; Semarang, Indonesia</span>
-        <h1>Perangkat lunak<br />untuk riset, instansi,<br />dan bisnis.</h1>
-        <p>Kami merancang aplikasi bersama orang yang memakainya, dari peneliti yang membaca data sensor hingga petugas yang memeriksa berkas.</p>
-        <div class="actions">
-          <a class="action-v white" href="/portfolio-1/">Lihat portofolio <i class="fa-regular fa-arrow-up-right"></i></a>
-          <a class="action-v outline" href="/contact-1/">Diskusikan proyek <i class="fa-regular fa-arrow-up-right"></i></a>
-        </div>
-      </div>
-      <div class="bottom-v">
-        <a href="#tentang"><i class="fa-regular fa-arrow-down-long"></i> Kenali Vuriko</a>
-        <a href="/services-1/">Website &amp; aplikasi</a>
-        <a href="/layanan/sistem-informasi/">Sistem informasi</a>
-        <a href="/layanan/kecerdasan-buatan-dan-data/">AI &amp; data</a>
-        <a href="/layanan/internet-of-things/">Internet of Things</a>
-        <a href="/layanan/hosting-domain-dan-server/">Hosting &amp; server</a>
-      </div>
-    </div>
-  </section>
-
-  <section class="wrap-v section-v" id="tentang">
-    <div class="split-v">
-      <span class="eyebrow">Tentang kami</span>
-      <div>
-        <h2>Dari formulir di meja kerja hingga laporan di layar.</h2>
-        <p class="medium-v">Vuriko Studio adalah pengembang perangkat lunak di Semarang. Kami membuat situs web, aplikasi seluler dan desktop, serta sistem yang terhubung dengan perangkat fisik. Kami memulai setiap proyek dengan mempelajari cara tim Anda bekerja.</p>
-        <p>Dalam proyek penilaian akademik, misalnya, kami menerjemahkan rubrik pengajar menjadi formulir digital. Pengajar dapat memeriksa nilai, melihat perkembangan peserta didik, dan meninjau saran belajar di satu tempat.</p>
-        <a class="link-v" href="/about-1/">Profil perusahaan <i class="fa-regular fa-arrow-up-right"></i></a>
-      </div>
-    </div>
-    <Stats />
-  </section>
-  <section class="soft-v">
-    <div class="wrap-v section-v">
-      <span class="eyebrow">Layanan</span>
-      <div class="section-heading">
-        <h2>Apa yang Anda butuhkan?</h2>
-      </div>
-      <ServiceList />
-      <a class="link-v" href="/about-3/">Teknologi yang kami gunakan <i class="fa-regular fa-arrow-up-right"></i></a>
-    </div>
-  </section>
-  <section class="wrap-v section-v">
-    <span class="eyebrow">Portofolio</span>
-    <div class="section-heading">
-      <h2>Empat contoh penerapan</h2>
-      <a class="link-v" href="/portfolio-1/">Jelajahi 14 proyek <i class="fa-regular fa-arrow-up-right"></i></a>
-    </div>
-    <ProjectGrid ids={[6,2,9,10]} />
-  </section>
-  <section class="ink-v">
-    <div class="wrap-v section-v split-v">
-      <div>
-        <span class="eyebrow">Cara kerja</span>
-        <h2>Tim Anda ikut menentukan hasilnya.</h2>
-        <a class="link-v" href="/about-2/">Hasil setiap tahap <i class="fa-regular fa-arrow-up-right"></i></a>
-      </div>
-      <div class="accordion-v">
-        {steps.map((step,i)=><details open={i===0}>
-          <summary><span class="num-v">{number(i+1)}</span>{step.name}<i class="fa-regular fa-plus"></i></summary>
-          <p>{step.description}</p>
-        </details>)}
-      </div>
-    </div>
-  </section>
-  <section class="wrap-v section-v split-v portrait-v">
-    <img width="311" height="468" src="/profil/apriansyah-wibowo.jpg" alt={studio.founder} />
-    <div>
-      <span class="eyebrow">Pendiri &amp; CEO</span>
-      <h2>{studio.founder}</h2>
-      <p class="medium-v">Apriansyah memimpin Vuriko Studio dan ikut mengembangkan perangkat lunak. Ia membahas kebutuhan bersama klien, menyusun prioritas fitur, dan mengoordinasikan pekerjaan teknis.</p>
-      <p>Kami melibatkan kolaborator lepas sesuai kebutuhan proyek, mulai dari pengembangan aplikasi hingga penerapan AI.</p>
-      <a class="link-v" href="/team/">Kenali tim Vuriko <i class="fa-regular fa-arrow-up-right"></i></a>
-    </div>
-  </section>
+  <HomeHero />
+  <HomeAbout />
+  <HomeTicker items={technologies.flatMap(group => group.tools.slice(0, 2))} />
+  <ServiceList />
+  <HomeWork />
+  <HomeProcess />
+  <HomeTesting />
+  <Stats />
+  <HomeTeam />
+  <HomeTicker reverse items={['Riset', 'Pendidikan', 'Layanan publik', 'Kesehatan', 'Bisnis']} />
+  <HomeQuestions />
   <ContactCTA />
 </BaseLayout>

@@ -1,0 +1,55 @@
+---
+import SwapLabel from './SwapLabel.astro';
+import { questions } from '../data/studio';
+---
+<div class="alt-faq-area pt-145 pb-80">
+  <div class="container">
+    <div class="row">
+      <div class="col-lg-5">
+        <div class="alt-faq-title-wrap mb-40">
+          <div class="rounded-4 overflow-hidden anim-zoomin">
+            <img src="/assets/imgs/pages/img-21.webp" data-speed=".8" class="w-100" alt="" width="972" height="1073" loading="lazy" decoding="async">
+          </div>
+          <h3 class="h6 fw-600 mb-15 pt-50">Punya pertanyaan lain?</h3>
+          <p class="at-faq-dec mb-35">Ceritakan kebutuhan proyek Anda kepada tim kami.</p>
+          <div class="at-btn-group at_fade_anim" data-delay=".4" data-fade-from="bottom" data-ease="bounce">
+            <a class="at-btn-circle" href="/contact-1/" aria-label="Hubungi tim Vuriko">
+              <svg xmlns="http://www.w3.org/2000/svg" width="16" height="15" viewBox="0 0 16 15" fill="none">
+                <path d="M0.0001297 8.99993L0 3.00407e-05L2 0L2.0001 6.99993L12.1719 7.00003L8.22224 3.05027L9.63644 1.63606L16.0003 8.00003L9.63644 14.364L8.22224 12.9497L12.1719 9.00003L0.0001297 8.99993Z" fill="currentColor" />
+              </svg>
+            </a>
+            <a class="at-btn z-index-1" href="/contact-1/">Hubungi kami</a>
+            <a class="at-btn-circle" href="/contact-1/" aria-label="Hubungi tim Vuriko">
+              <svg xmlns="http://www.w3.org/2000/svg" width="16" height="15" viewBox="0 0 16 15" fill="none">
+                <path d="M0.0001297 8.99993L0 3.00407e-05L2 0L2.0001 6.99993L12.1719 7.00003L8.22224 3.05027L9.63644 1.63606L16.0003 8.00003L9.63644 14.364L8.22224 12.9497L12.1719 9.00003L0.0001297 8.99993Z" fill="currentColor" />
+              </svg>
+            </a>
+          </div>
+        </div>
+      </div>
+      <div class="col-lg-7">
+        <div class="at-faq ml-115">
+          <span class="at-btn common-black bg-transparent mb-10 rounded-0 p-0">
+            <SwapLabel label="Pertanyaan umum" />
+          </span>
+          <h3 class="at-section-title fw-600 reveal-text">
+            Sebelum memulai proyek
+          </h3>
+          <div class="accordion pt-80 scroll-move-up" id="accordionExample">
+            {questions.slice(0,4).map(([question,answer],i) => (
+              <div class="at-faq-item rounded-4">
+                <div class="at-faq-header d-flex gap-2">
+                  <div class="box-number"><span class="at-faq-number">{i+1}</span></div>
+                  <button class:list={['at-faq-button', {collapsed:i!==0}]} type="button" data-bs-toggle="collapse" data-bs-target={'#step-'+i} aria-expanded={i===0 ? 'true' : 'false'} aria-controls={'step-'+i}>{question}</button>
+                </div>
+                <div id={'step-'+i} class:list={['at-faq-collapse collapse',{show:i===0}]} data-bs-parent="#accordionExample">
+                  <div class="at-faq-body"><p>{answer}</p></div>
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

@@ -15,13 +15,13 @@ const identity = [
 <BaseLayout title="Identitas dan kontak perusahaan" description={description}>
   <Intro label="Informasi perusahaan" title="Identitas dan kontak perusahaan" description="Vuriko Studio adalah nama usaha PT VURIKO DEVELOPER STUDIO. Gunakan identitas badan hukum berikut untuk keperluan administrasi kerja sama." />
   <section class="wrap-v section-v split-v">
-    <div>
+    <div class="at_fade_anim">
       <img width="128" height="128" src="/profil/logo.png" alt="Lambang PT Vuriko Developer Studio" />
-      <h2>Vuriko Studio</h2>
+      <h2 class="reveal-text">Vuriko Studio</h2>
       <p>Semarang, Jawa Tengah, Indonesia</p>
       <a class="link-v" href="/contact-1/">Hubungi tim kami <i class="fa-regular fa-arrow-up-right"></i></a>
     </div>
-    <dl class="info-v">
+    <dl class="info-v at_fade_anim">
       {identity.map(([label,value])=><div><dt>{label}</dt><dd>{value}</dd></div>)}
       <div><dt>Telepon</dt><dd><a href="tel:+6281228984691">{studio.phone}</a></dd></div>
       <div><dt>WhatsApp</dt><dd><a href={studio.whatsapp}>Mulai percakapan</a></dd></div>

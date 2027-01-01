@@ -1,48 +1,135 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
-import Intro from './Intro.astro';
 import ContactCTA from './ContactCTA.astro';
 import { projects } from '../data/projects';
 import { number, projectPath } from '../data/studio';
+
 interface Props { id: number }
 const { id } = Astro.props;
 const project = projects[id-1];
-const next = id % projects.length;
+const adjacent = [
+  { index: (id + projects.length - 2) % projects.length, label: 'Proyek sebelumnya' },
+  { index: id % projects.length, label: 'Proyek berikutnya' },
+];
 ---
 <BaseLayout title={project.name+' — '+project.title} description={project.summary} image={project.image}>
-  <Intro label={'Proyek '+number(id)+' / '+project.category} title={project.name} description={project.title}>
-    <a class="link-v" href="/portfolio-1/"><i class="fa-regular fa-arrow-left"></i> Semua proyek</a>
-  </Intro>
-  <section class="wrap-v section-v">
-    <div class="cards-v">
-      <div>
-        <figure class:list={['shot-v','detail-shot','shot-'+id]}>
-          <img src={project.image} alt={project.alt} />
-        </figure>
-        <dl class="info-v">
-          <div><dt>{project.relation}</dt><dd>{project.organization}</dd></div>
-          <div><dt>Teknologi</dt><dd>{project.technologies.join(', ')}</dd></div>
+  <article>
+    <header class="sec-1-portfolio-details-3 overflow-hidden pt-150 pb-60">
+      <div class="container">
+        <div class="row align-items-center g-4 g-lg-5 sec-1-portfolio-details-3__row">
+          <div class="col-lg-7">
+            <span class="sec-1-portfolio-details-3__eyebrow d-block fz-font-label text-uppercase fw-600 neutral-500 mb-30 at_fade_anim" data-fade-from="left" data-delay=".05">
+              Proyek {number(id)} / {project.category}
+            </span>
+            <h1 class="sec-1-portfolio-details-3__title fz-ds-1 lh-1 fw-500 mb-30 at_fade_anim" data-delay=".1">
+              {project.name}
+            </h1>
+            <p class="sec-1-portfolio-details-3__tagline fz-font-3xl fw-400 neutral-500 mb-50 at_fade_anim" data-delay=".2">
+              {project.title}
+            </p>
+            <div class="d-flex flex-wrap align-items-center gap-4 at_fade_anim" data-delay=".3">
+              {project.url && (
+                <a class="sec-1-portfolio-details-3__demo d-inline-flex align-items-center gap-2 bg-neutral-950 rounded-pill" href={project.url}>
+                  <span class="fz-font-md fw-500">Kunjungi {new URL(project.url).hostname}</span>
+                  <svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true">
+                    <path d="M1 13 13 1M2 1H13V12" stroke="currentColor" stroke-width="1.5" />
+                  </svg>
+                </a>
+              )}
+              <a href="/portfolio-1/" class="common-underline fw-500">
+                <i class="fa-regular fa-arrow-left me-2" aria-hidden="true"></i>Semua proyek
+              </a>
+            </div>
+          </div>
+          <div class="col-lg-5">
+            <div class:list={['sec-1-portfolio-details-3__portrait', { landscape: id !== 2 && id !== 9 }]}>
+              <img class="anim-zoomin" src={project.image} alt={project.alt} fetchpriority="high" />
+            </div>
+          </div>
+        </div>
+        <dl class="row g-4 sec-1-portfolio-details-3__meta border-top-100 mt-60 pt-30 mb-0">
+          <div class="col-md-7 at_fade_anim" data-delay=".1">
+            <dt class="fz-font-label text-uppercase fw-600 neutral-500 mb-15">{project.relation}</dt>
+            <dd class="fz-font-xl fw-500 neutral-950 mb-0">{project.organization}</dd>
+          </div>
+          <div class="col-md-5 at_fade_anim" data-delay=".2">
+            <dt class="fz-font-label text-uppercase fw-600 neutral-500 mb-15">Teknologi</dt>
+            <dd class="fz-font-xl fw-500 neutral-950 mb-0">{project.technologies.join(', ')}</dd>
+          </div>
         </dl>
-        {project.url && <a class="link-v" href={project.url}>Kunjungi {new URL(project.url).hostname} <i class="fa-regular fa-arrow-up-right"></i></a>}
       </div>
-      <article>
-        <h2>{project.heading}</h2>
-        <p class="medium-v">{project.summary}</p>
-        {project.paragraphs.map(text => <p>{text}</p>)}
-      </article>
-    </div>
-  </section>
-  <section class="soft-v">
-    <div class="wrap-v section-v">
-      <span class="eyebrow">Proyek berikutnya</span>
-      <h2><a href={projectPath(next+1)}>{projects[next].name} <i class="fa-regular fa-arrow-right"></i></a></h2>
+    </header>
+
+    <section class="sec-2-portfolio-details-3 overflow-hidden pb-100">
+      <div class="container">
+        <div class="row g-4 g-lg-5 align-items-start border-top-100 pt-30">
+          <div class="col-lg-5">
+            <h2 class="sec-2-portfolio-details-3__headline fz-font-3xl fw-500 neutral-950 mb-0 at_fade_anim" data-fade-from="left">
+              {project.heading}
+            </h2>
+          </div>
+          <div class="col-lg-7">
+            <p class="sec-2-portfolio-details-3__paragraph fz-font-xl fw-500 neutral-950 mb-20 at_fade_anim">{project.summary}</p>
+            {project.paragraphs.map(text => (
+              <p class="sec-2-portfolio-details-3__paragraph fz-font-lg neutral-500 at_fade_anim">{text}</p>
+            ))}
+          </div>
+        </div>
+      </div>
+    </section>
+  </article>
+
+  <section class="sec-8-portfolio-details-3 overflow-hidden pb-100">
+    <div class="container">
+      <div class="sec-8-portfolio-details-3__eyebrow d-flex align-items-center gap-2 mb-40 at_fade_anim" data-fade-from="left">
+        <span class="sec-8-portfolio-details-3__plus" aria-hidden="true"></span>
+        <h2 class="h6 fw-600 mb-0">Proyek lainnya</h2>
+      </div>
+      <div class="row g-4 g-lg-5">
+        {adjacent.map(({ index, label }, i) => {
+          const item = projects[index];
+          return (
+            <div class="col-md-6 at_fade_anim" data-delay={i ? '.25' : '.1'}>
+              <a href={projectPath(index+1)} class="sec-8-portfolio-details-3__card at-image-hover d-block">
+                <figure class="sec-8-portfolio-details-3__thumb">
+                  <img class="anim-zoomin" src={item.image} alt={item.alt} loading="lazy" decoding="async" />
+                </figure>
+                <div class="sec-8-portfolio-details-3__meta">
+                  <span class="sec-8-portfolio-details-3__tag fz-font-label text-uppercase fw-600">{label}</span>
+                  <div class="sec-8-portfolio-details-3__row">
+                    <h3 class="sec-8-portfolio-details-3__name fz-font-3xl fw-500 mb-0">{item.name}</h3>
+                    <span class="sec-8-portfolio-details-3__arrow" aria-hidden="true">
+                      <svg width="22" height="22" viewBox="0 0 14 14" fill="none">
+                        <path d="M1 13 13 1M2 1H13V12" stroke="currentColor" stroke-width="1.5" />
+                      </svg>
+                    </span>
+                  </div>
+                  <p class="sec-8-portfolio-details-3__desc fz-font-md neutral-500 mb-0">{item.title}</p>
+                </div>
+              </a>
+            </div>
+          );
+        })}
+      </div>
     </div>
   </section>
   <ContactCTA />
 </BaseLayout>
 <style>
-  .detail-shot { height: auto; padding: 5%; }
-  .detail-shot.shot-2 { aspect-ratio: 1; }
-  .detail-shot img { object-fit: contain; }
-  .shot-1,.shot-2 { background: #0c2645; }
+  .sec-1-portfolio-details-3__title {
+    font-size: clamp(42px, 6.8vw, 104px) !important;
+    text-wrap: balance;
+    overflow-wrap: anywhere;
+  }
+  .sec-1-portfolio-details-3__demo { max-width: 100%; overflow-wrap: anywhere; }
+  .sec-1-portfolio-details-3__demo svg { flex: none; }
+  .sec-1-portfolio-details-3__portrait.landscape { aspect-ratio: 4/3; }
+  .sec-1-portfolio-details-3__portrait img, .sec-8-portfolio-details-3__thumb img {
+    object-fit: contain;
+    padding: 5%;
+  }
+  .sec-8-portfolio-details-3__name { overflow-wrap: anywhere; }
+  @media (max-width: 991px) {
+    .sec-1-portfolio-details-3 { padding-top: 120px; }
+  }
 </style>

@@ -1,0 +1,74 @@
+---
+import SwapLabel from './SwapLabel.astro';
+import { studio } from '../data/studio';
+---
+<div class="container-2200">
+  <div class="at-sec9-area pt-130 pb-130 rounded-5 mx-lg-3 mx-2 border-100 mt-10">
+    <div class="container">
+      <div class="row g-5">
+        <div class="col-xxl-7 col-lg-8">
+          <div class="at-about-title-wrap mb-30">
+            <span class="at-btn common-black bg-transparent mb-10 rounded-0 p-0">
+              <SwapLabel label="TIM KAMI" />
+            </span>
+            <h2 class="h3 fw-600 at-section-title reveal-text mb-lg-0 mb-4">
+              {studio.founder} memimpin Vuriko Studio dan ikut mengembangkan perangkat lunak.
+            </h2>
+            <div class="at-btn-group at_fade_anim pt-30" data-delay=".4" data-fade-from="bottom" data-ease="bounce">
+              <a class="at-btn-circle" href="/team/" aria-label="Kenali tim Vuriko">
+                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="15" viewBox="0 0 16 15" fill="none">
+                  <path d="M0.0001297 8.99993L0 3.00407e-05L2 0L2.0001 6.99993L12.1719 7.00003L8.22224 3.05027L9.63644 1.63606L16.0003 8.00003L9.63644 14.364L8.22224 12.9497L12.1719 9.00003L0.0001297 8.99993Z" fill="currentColor" />
+                </svg>
+              </a>
+              <a class="at-btn z-index-1" href="/team/">Kenali tim Vuriko</a>
+              <a class="at-btn-circle" href="/team/" aria-label="Kenali tim Vuriko">
+                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="15" viewBox="0 0 16 15" fill="none">
+                  <path d="M0.0001297 8.99993L0 3.00407e-05L2 0L2.0001 6.99993L12.1719 7.00003L8.22224 3.05027L9.63644 1.63606L16.0003 8.00003L9.63644 14.364L8.22224 12.9497L12.1719 9.00003L0.0001297 8.99993Z" fill="currentColor" />
+                </svg>
+              </a>
+            </div>
+            <div class="at-about-content pt-60">
+              <div class="d-flex gap-4 justify-content-center">
+                <svg xmlns="http://www.w3.org/2000/svg" width="40" height="40" viewBox="0 0 40 40" fill="none">
+                  <path d="M20 40V20H0L20 0L40 20V40H20Z" fill="currentColor" />
+                  <path d="M0 20L20 40H0V20Z" fill="currentColor" />
+                </svg>
+                <div>
+                  <h3 class="h6 fw-600">Pendiri dan CEO</h3>
+                  <p class="fz-font-lg neutral-500">Apriansyah membahas kebutuhan bersama klien, menyusun prioritas fitur, dan mengoordinasikan pekerjaan teknis.</p>
+                  <p class="fz-font-lg neutral-500">Kami melibatkan kolaborator lepas sesuai kebutuhan proyek, mulai dari pengembangan aplikasi hingga penerapan AI.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="col-xxl-4 ms-lg-auto col-lg-4 col-md-7">
+          <div class="team-grid-wrap">
+            <div class="row g-2">
+              <div class="col-12 changeless">
+                  <div class="team-card">
+                    <div class="team-card-image">
+                      <div class="anim-zoomin">
+                        <img src="/profil/apriansyah-wibowo.jpg" alt={studio.founder} class="img-cover" width="311" height="468" loading="lazy" decoding="async">
+                      </div>
+                    </div>
+                    <a href="/team-details/" class="team-card-icon" aria-label="Profil pendiri">
+                      <svg xmlns="http://www.w3.org/2000/svg" width="10" height="10" viewBox="0 0 10 10" fill="none">
+                        <path d="M7.85986 2.43872L1.7123 8.58629L0.702148 7.57614L6.84971 1.42857H1.43131V0H9.28843V7.85714H7.85986V2.43872Z" fill="currentColor" />
+                      </svg>
+                    </a>
+                    <div class="team-card-content">
+                      <a href="/team-details/" class="team-card-name">
+                        <h2 class="h6 fz-font-2xl">{studio.founder}</h2>
+                      </a>
+                      <p class="team-card-position fz-font-sm m-0 common-white">Pendiri dan CEO</p>
+                    </div>
+                  </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

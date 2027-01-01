@@ -2,28 +2,62 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Intro from '../components/Intro.astro';
 import ContactCTA from '../components/ContactCTA.astro';
+import SwapLabel from '../components/SwapLabel.astro';
 import { studio, collaborators, alumni } from '../data/studio';
-const description = 'Kenali Apriansyah Wibowo, pendiri Vuriko Studio, beserta kolaborator lepas dan alumni magang yang pernah terlibat dalam kegiatan studio.';
+const description = `Kenali ${studio.founder}, pendiri Vuriko Studio, beserta kolaborator lepas dan alumni magang yang pernah terlibat dalam kegiatan studio.`;
 ---
 <BaseLayout title="Pendiri dan tim" description={description}>
-  <Intro label="Vuriko Studio" title="Pendiri dan tim" description="Apriansyah Wibowo memimpin pengembangan perangkat lunak di Vuriko Studio. Kami melibatkan tenaga profesional independen sesuai keahlian yang dibutuhkan setiap proyek." />
-  <section class="wrap-v section-v split-v portrait-v">
-    <img width="311" height="468" src="/profil/apriansyah-wibowo.jpg" alt={studio.founder} />
-    <div>
-      <span class="eyebrow">Pendiri &amp; CEO</span>
-      <h2>{studio.founder}</h2>
-      <p class="medium-v">Apriansyah berdiskusi langsung dengan klien, menentukan fitur yang perlu dibangun lebih dulu, dan mengoordinasikan pekerjaan teknis.</p>
-      <p>Pengalamannya mencakup pengembangan asisten AI untuk pertanian, perangkat terhubung untuk daur ulang, dan aplikasi desktop untuk museum.</p>
-      <a class="link-v" href="/team-details/">Profil pendiri <i class="fa-regular fa-arrow-up-right"></i></a>
+  <Intro label="Vuriko Studio" title="Pendiri dan tim" description={`${studio.founder} memimpin pengembangan perangkat lunak di Vuriko Studio. Kami melibatkan tenaga profesional independen sesuai keahlian yang dibutuhkan setiap proyek.`} />
+  <section class="home-3-section-9 p-relative overflow-hidden border-top-100 pt-80 pb-100">
+    <div class="container">
+      <div class="row align-items-center gy-5">
+        <div class="col-lg-4 offset-lg-1 col-md-7 changeless">
+          <a class="team-card" href="/team-details/" aria-label={`Profil ${studio.founder}`}>
+            <div class="team-card-image">
+              <div class="anim-zoomin">
+                <img src="/profil/apriansyah-wibowo.jpg" alt={studio.founder} class="img-cover" width="311" height="468" decoding="async" />
+              </div>
+            </div>
+            <span class="team-card-icon"><i class="fa-regular fa-arrow-up-right" aria-hidden="true"></i></span>
+            <div class="team-card-content">
+              <div class="team-card-name"><span class="h6 fz-font-2xl">{studio.founder}</span></div>
+              <p class="team-card-position fz-font-sm m-0 common-white">Pendiri dan CEO</p>
+            </div>
+          </a>
+        </div>
+        <div class="col-lg-6 ms-auto">
+          <span class="at-btn common-black text-uppercase bg-transparent mb-10 rounded-0 p-0"><SwapLabel label="Pendiri dan CEO" /></span>
+          <h2 class="section-title h3 fw-500 lh-1 reveal-text mb-30">{studio.founder}</h2>
+          <p class="fz-font-2xl mb-4">Apriansyah berdiskusi langsung dengan klien, menentukan fitur yang perlu dibangun lebih dulu, dan mengoordinasikan pekerjaan teknis.</p>
+          <p class="fz-font-lg mb-30">Pengalamannya mencakup pengembangan asisten AI untuk pertanian, perangkat terhubung untuk daur ulang, dan aplikasi desktop untuk museum.</p>
+          <div class="at_fade_anim" data-delay=".4" data-fade-from="bottom" data-ease="bounce">
+            <a class="at-btn" href="/team-details/"><SwapLabel label="Profil pendiri" /></a>
+          </div>
+        </div>
+      </div>
     </div>
   </section>
-  <div class="soft-v">
-    <div class="wrap-v section-v cards-v">
-      {[collaborators,alumni].map((people,i)=><section>
-        <h2>{i===0?'Kolaborator lepas':'Alumni magang'}</h2>
-        <dl class="info-v names-v">{people.map(([name,role])=><div><dt>{name}</dt><dd>{role}</dd></div>)}</dl>
-      </section>)}
+  <div class="bg-neutral-50 pt-100 pb-100">
+    <div class="container">
+      <div class="row gx-4 gx-md-5 gy-5">
+        {[collaborators,alumni].map((people,i) => (
+          <section class="col-lg-6">
+            <h2 class="h4 reveal-text mb-30">{i===0?'Kolaborator lepas':'Alumni magang'}</h2>
+            <dl class="mb-0">
+              {people.map(([name,role]) => (
+                <div class="d-flex flex-wrap align-items-baseline justify-content-between gap-2 border-top-100 py-3 at_fade_anim" data-fade-from="bottom">
+                  <dt class="fz-font-lg fw-600 neutral-900">{name}</dt>
+                  <dd class="neutral-500 mb-0">{role}</dd>
+                </div>
+              ))}
+            </dl>
+          </section>
+        ))}
+      </div>
     </div>
   </div>
   <ContactCTA />
 </BaseLayout>
+<style>
+  .team-card-content { padding-right: 24px; }
+</style>

@@ -1,0 +1,15 @@
+---
+interface Props { label: string }
+const { label } = Astro.props;
+---
+<span>
+  <span class="text-1">{label}</span>
+  <span class="text-2" aria-hidden="true">{label}</span>
+</span>
+<i aria-hidden="true">
+  {[0,1].map(() => (
+    <svg width="11" height="11" viewBox="0 0 11 11" fill="none">
+      <path d="M.75 10.25 10.25.75M3.5.75h6.75V7.5" stroke="currentColor" stroke-width="1.5" />
+    </svg>
+  ))}
+</i>

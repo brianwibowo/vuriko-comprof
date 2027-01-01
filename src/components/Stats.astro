@@ -1,6 +1,23 @@
 ---
 import { facts } from '../data/studio';
+interface Props { variant?: 'home' | 'about' }
+const about = Astro.props.variant === 'about';
 ---
-<dl class="stats-v">
-  {facts.map(([value,label])=><div><dt>{label}</dt><dd>{value}</dd></div>)}
-</dl>
+<section class={about ? 'home-2-section-9' : 'container-2200'} aria-label="Vuriko dalam angka">
+  <div class={about ? 'container pt-100 pb-100' : 'at-sec8-area pt-90 pb-90 bg-neutral-50 rounded-5 mx-lg-3 mx-2 mt-10'}>
+    <div class:list={{container: !about}}>
+      <div class={about ? 'row justify-content-center gy-4' : 'd-flex flex-wrap justify-content-lg-between justify-content-around align-items-center gap-4'}>
+        {facts.map(([value,label]) => (
+          <div class={about ? 'col-lg-4 col-md-6 text-center' : 'text-center text-lg-start'}>
+            <div class:list={['h1 text-nowrap',{'fz-ds-1 fw-500 mb-0': about}]} aria-hidden="true">
+              {value.endsWith('+') ? (
+                <><span class="odometer text-nowrap" data-count={parseInt(value,10)}>{parseInt(value,10)}</span>+</>
+              ) : value}
+            </div>
+            <p class={about ? 'h6 fw-500' : 'mb-0'}><span class="visually-hidden">{value} </span>{label}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </div>
+</section>

@@ -1,41 +1,61 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
-import Intro from '../components/Intro.astro';
+import SwapLabel from '../components/SwapLabel.astro';
 import { studio } from '../data/studio';
 import { services } from '../data/services';
 const description = 'Hubungi Vuriko Studio di Semarang melalui WhatsApp atau email untuk membahas aplikasi baru, pengembangan fitur, atau pemeliharaan sistem.';
 ---
 <BaseLayout title="Hubungi Vuriko Studio" description={description}>
-  <Intro label="Kontak" title="Ceritakan kebutuhan tim Anda" description="Mulai dari pekerjaan yang paling sering menyita waktu. Kami akan membantu memetakan siapa yang terlibat, data yang tersedia, dan hasil yang perlu dicapai." />
-  <section class="wrap-v section-v split-v">
-    <div>
-      <h2>Kontak bisnis</h2>
-      <address>
-        <a href={studio.whatsapp}><i class="fa-brands fa-whatsapp"></i>{studio.phone}</a>
-        <a href={'mailto:'+studio.email}><i class="fa-regular fa-envelope"></i>{studio.email}</a>
-        <a href={studio.instagram}><i class="fa-brands fa-instagram"></i>@vuriko.studio</a>
-        <p>{studio.address}</p>
-      </address>
-      <a class="link-v" href="/contact-2/">Identitas perusahaan <i class="fa-regular fa-arrow-up-right"></i></a>
+  <div class="pt-85">
+    <div class="at-banner-thumb overflow-hidden scale-up-img">
+      <img class="img-cover scale-up" data-speed=".8" src="/assets/imgs/pages/img-78.webp" alt="" fetchpriority="high" />
     </div>
-    <form class="form-v" action={studio.whatsapp} method="get" id="contact-v">
-      <h2>Siapkan pesan WhatsApp</h2>
-      <label>Nama Anda <span>(opsional)</span><input type="text" autocomplete="name" id="person-v" maxlength="80" /></label>
-      <fieldset>
-        <legend>Layanan yang ingin dibahas <span>(opsional)</span></legend>
-        <div class="choice-v">
-          {services.map(service => <label>
-            <input type="checkbox" value={service.slug} data-name={service.name} /> {service.name}
-          </label>)}
-        </div>
-      </fieldset>
-      <label>Gambaran proyek
-        <textarea name="text" rows="5" required maxlength="1000" placeholder="Contohnya, petugas kami mencatat kehadiran di kertas. Kami ingin mereka bisa mengisi data lewat ponsel dan melihat laporan bulanan."></textarea>
-      </label>
-      <p>Anda bisa memeriksa dan mengubah pesan di WhatsApp sebelum mengirimnya. Hindari menyertakan kata sandi atau data pribadi pengguna aplikasi.</p>
-      <button type="submit" class="action-v">Buka draf di WhatsApp <i class="fa-brands fa-whatsapp"></i></button>
-    </form>
-  </section>
+  </div>
+  <div class="sec-4-about container pt-100 pb-120">
+    <div class="row g-4 align-items-end mb-50">
+      <div class="col-lg-7">
+        <span class="at-btn common-black bg-transparent mb-10 rounded-0 p-0 text-uppercase">
+          <SwapLabel label="Hubungi kami" />
+        </span>
+        <h1 class="alt-section-title lh-1 fw-500 reveal-text mb-0">Ceritakan kebutuhan tim Anda</h1>
+      </div>
+      <div class="col-lg-5 col-md-8 ms-lg-auto text-lg-end">
+        <svg class="scroll-rotate d-lg-inline-block d-none" width="40" height="40" viewBox="0 0 40 40" aria-hidden="true">
+          <path d="M20 0Q20 20 40 20Q20 20 20 40Q20 20 0 20Q20 20 20 0" fill="var(--at-theme-primary)" />
+        </svg>
+        <p class="fz-font-lg pt-lg-4 mb-0 at_fade_anim">Mulai dari pekerjaan yang paling sering menyita waktu. Kami akan membantu memetakan siapa yang terlibat, data yang tersedia, dan hasil yang perlu dicapai.</p>
+      </div>
+    </div>
+    <section class="row gx-4 gx-md-5 gy-5">
+      <div class="col-lg-5 at_fade_anim">
+        <h2 class="h5 fw-600">Kontak bisnis</h2>
+        <address>
+          <a href={studio.whatsapp}><i class="fa-brands fa-whatsapp"></i>{studio.phone}</a>
+          <a href={'mailto:'+studio.email}><i class="fa-regular fa-envelope"></i>{studio.email}</a>
+          <a href={studio.instagram}><i class="fa-brands fa-instagram"></i>@vuriko.studio</a>
+          <p>{studio.address}</p>
+        </address>
+        <a class="link-v" href="/contact-2/">Identitas perusahaan <i class="fa-regular fa-arrow-up-right"></i></a>
+      </div>
+      <form class="col-lg-7 form-v at_fade_anim" action={studio.whatsapp} method="get" id="contact-v">
+        <h2 class="h5 fw-600">Siapkan pesan WhatsApp</h2>
+        <label>Nama Anda <span>(opsional)</span><input type="text" autocomplete="name" id="person-v" maxlength="80" /></label>
+        <fieldset>
+          <legend>Layanan yang ingin dibahas <span>(opsional)</span></legend>
+          <div class="choice-v">
+            {services.map(service => <label>
+              <input type="checkbox" value={service.slug} data-name={service.name} /> {service.name}
+            </label>)}
+          </div>
+        </fieldset>
+        <label>Gambaran proyek
+          <textarea name="text" rows="5" required maxlength="1000" placeholder="Contohnya, petugas kami mencatat kehadiran di kertas. Kami ingin mereka bisa mengisi data lewat ponsel dan melihat laporan bulanan."></textarea>
+        </label>
+        <p>Anda bisa memeriksa dan mengubah pesan di WhatsApp sebelum mengirimnya. Hindari menyertakan kata sandi atau data pribadi pengguna aplikasi.</p>
+        <button type="submit" class="at-btn"><SwapLabel label="Buka draf di WhatsApp" /></button>
+      </form>
+    </section>
+  </div>
 </BaseLayout>
 <script>
   const form = document.querySelector<HTMLFormElement>('#contact-v')!;
@@ -64,20 +84,21 @@ const description = 'Hubungi Vuriko Studio di Semarang melalui WhatsApp atau ema
   });
 </script>
 <style>
+  .at-banner-thumb { height: clamp(190px, 26vw, 470px); }
   address { font-style: normal; margin-top: 30px; display: grid; gap: 14px; overflow-wrap: anywhere; }
   address a { display: flex; align-items: center; gap: 12px; }
   address i { font-size: 21px; width: 22px; }
   address a:hover { color: var(--blue); }
   address p { max-width: 34ch; }
-  form { display: grid; gap: 22px; }
+  form { display: grid; grid-template-columns: minmax(0,1fr); gap: 22px; }
   label, legend { font-weight: 650; }
   form span, .choice-v label { font-weight: 400; }
   fieldset { border: 0; padding: 0; margin: 0; min-width: 0; }
-  legend { padding: 0; }
+  legend { font-size: inherit; float: none; padding: 0; }
   form input[type=text], textarea { display: block; margin-top: 8px; resize: vertical; font-weight: 400; }
   .choice-v { margin-top: 10px; display: grid; grid-template-columns: repeat(auto-fit,minmax(min(100%,240px),1fr)); gap: 8px 20px; }
   .choice-v label { display: flex; align-items: center; font-size: 16px; cursor: pointer; gap: 10px; }
-  .choice-v input { margin: 0; width: 18px; height: 18px; flex: none; accent-color: #085abf; }
+  .choice-v input { margin: 0; width: 18px; height: 18px; flex: none; accent-color: var(--at-theme-primary); }
   form p { font-size: 15px; }
   button { justify-self: start; }
 </style>

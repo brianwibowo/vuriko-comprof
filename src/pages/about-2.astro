@@ -1,25 +1,39 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Intro from '../components/Intro.astro';
+import HomeTicker from '../components/HomeTicker.astro';
 import Steps from '../components/Steps.astro';
 import ContactCTA from '../components/ContactCTA.astro';
+import SwapLabel from '../components/SwapLabel.astro';
 import { projectPath } from '../data/studio';
+import { projects } from '../data/projects';
+import { technologies } from '../data/services';
 const description = 'Tim Anda ikut menentukan prioritas, mencoba rancangan, dan memeriksa hasilnya. Contoh pekerjaan sehari-hari menjadi dasar pengujian aplikasi.';
 ---
 <BaseLayout title="Cara kerja dan tahapan pengembangan aplikasi" description={description}>
   <Intro label="Cara kami bekerja" title="Dari diskusi pertama hingga serah terima" description={description} />
-  <section class="wrap-v section-v">
-    <div class="section-heading"><h2>Enam tahap pengembangan</h2></div>
-    <Steps />
-  </section>
-  <section class="soft-v">
-    <div class="wrap-v section-v split-v">
-      <span class="eyebrow">Contoh pengujian</span>
-      <div>
-        <h2>Apakah hasilnya sesuai dengan hitungan pengajar?</h2>
-        <p>Dalam proyek riset, kami mengajak periset menyiapkan contoh perhitungan. Pengajar dapat mengisi rubrik digital dengan data yang sama, lalu membandingkan hasil per kriteria dan nilai akhirnya.</p>
-        <p>Di EPIC e-Rubric, tim menggunakan 47 skenario pengujian otomatis untuk memeriksa alur utama aplikasi.</p>
-        <a class="link-v" href={projectPath(3)}>Lihat EPIC e-Rubric <i class="fa-regular fa-arrow-up-right"></i></a>
+  <div class="container pb-60">
+    <div class="rounded-5 overflow-hidden">
+      <div class="anim-zoomin">
+        <img class="w-100" src="/assets/imgs/pages/img-122.webp" alt="" width="1716" height="833" decoding="async" />
+      </div>
+    </div>
+  </div>
+  <HomeTicker reverse items={technologies.flatMap(group => group.tools.slice(0,2))} />
+  <Steps />
+  <section class="container pt-120 pb-120">
+    <div class="row align-items-center gy-5">
+      <div class="col-lg-5">
+        <span class="at-btn common-black text-uppercase bg-transparent p-0 mb-10"><SwapLabel label="Contoh pengujian" /></span>
+        <h2 class="h3 reveal-text">Apakah hasilnya sesuai dengan hitungan pengajar?</h2>
+      </div>
+      <div class="col-lg-6 ms-auto">
+        <div class="anim-zoomin mb-30">
+          <img class="w-100 rounded-3" src={projects[2].image} alt={projects[2].alt} width="510" height="169" loading="lazy" />
+        </div>
+        <p class="fz-font-lg">Dalam proyek riset, kami mengajak periset menyiapkan contoh perhitungan. Pengajar dapat mengisi rubrik digital dengan data yang sama, lalu membandingkan hasil per kriteria dan nilai akhirnya.</p>
+        <p class="fz-font-lg mb-30">Di EPIC e-Rubric, tim menggunakan 47 skenario pengujian otomatis untuk memeriksa alur utama aplikasi.</p>
+        <a class="at-btn" href={projectPath(3)}><SwapLabel label="Lihat EPIC e-Rubric" /></a>
       </div>
     </div>
   </section>

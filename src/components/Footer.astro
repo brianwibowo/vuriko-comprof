@@ -1,29 +1,107 @@
 ---
-import Brand from './Brand.astro';
-import { studio, navigation, explore } from '../data/studio';
+import SwapLabel from './SwapLabel.astro';
+import { studio, navigation, explore, servicePath } from '../data/studio';
+
+const contactLinks = [
+  ['WhatsApp', studio.whatsapp],
+  ['Email', 'mailto:' + studio.email],
+  ['Instagram', studio.instagram],
+];
+const services = [
+  ['Website', 'website-dan-e-commerce'],
+  ['Aplikasi seluler', 'aplikasi-seluler'],
+  ['Hosting & server', 'hosting-domain-dan-server'],
+  ['AI & data', 'kecerdasan-buatan-dan-data'],
+];
 ---
-<footer class="site-foot">
-  <div class="wrap-v">
-    <div class="foot-grid">
-      <div>
-        <Brand />
-        <p lang="en">Engineering Ideas into Digital Solutions.</p>
-        <p>{studio.address}</p>
+<footer class="container-2200">
+  <div class="at-footer-area mp-footer-style pt-60 bg-neutral-950 rounded-5 mx-lg-3 mx-2 changeless">
+    <div class="container">
+      <div class="row g-5">
+        <div class="col-xxl-5 col-lg-6">
+          <div class="d-flex align-items-start gap-4">
+            <img class="mt-5" data-width="50" width="50" height="55" src="/assets/imgs/template/logo/favicon-dark.svg" alt="" loading="lazy" />
+            <div>
+              <h2 class="h4 text-white reveal-text" lang="en">Engineering Ideas <br /> into Digital Solutions.</h2>
+              <p class="mb-0 neutral-300">{studio.address}</p>
+            </div>
+          </div>
+        </div>
+        <div class="col-xxl-4 col-lg-5 col-md-8 ms-lg-auto text-lg-end">
+          <div class="at-footer-title-wrap">
+            <a class="d-block h6 text-white" href={studio.whatsapp}>{studio.phone}</a>
+            <a class="d-block h4 text-white text-decoration-underline text-wrap" href={studio.instagram}>@vuriko.studio</a>
+            <div class="at-footer-widget at-footer-link pt-50">
+              <div class="at-hero-social justify-content-lg-end">
+                {contactLinks.map(([label, href]) => (
+                  <a href={href}>
+                    {label}
+                    <svg width="9" height="10" viewBox="0 0 9 10" fill="none" aria-hidden="true">
+                      <path d="M1 9.3H5V1M1.5 4.5L5 1L8.5 4.5" stroke="currentColor" stroke-width="1.25" />
+                    </svg>
+                  </a>
+                ))}
+              </div>
+            </div>
+          </div>
+        </div>
       </div>
-      <div>
-        <h2>Hubungi kami</h2>
-        <a href={studio.whatsapp}>WhatsApp {studio.phone}</a>
-        <a href={'mailto:'+studio.email}>{studio.email}</a>
-        <a href={studio.instagram}>Instagram @vuriko.studio</a>
+      <div class="at-about pt-100 pb-60 p-relative">
+        <div class="row align-items-end g-5">
+          <div class="col-xxl-3 col-lg-4 col-md-6">
+            <nav class="at-footer-widget alt-footer-link-item-wrap row" aria-label="Navigasi bawah">
+              <span class="d-block fz-font-label neutral-0 opacity-50 text-uppercase mb-3">Navigasi</span>
+              {[navigation.slice(0, 5), [...navigation.slice(5), ...explore]].map(links => (
+                <div class="alt-footer-link-item col-6">
+                  <ul>
+                    {links.map(([label, href]) => <li class="mb-15"><a href={href}>{label}</a></li>)}
+                  </ul>
+                </div>
+              ))}
+            </nav>
+          </div>
+          <div class="col-xxl-9 col-lg-8 col-12 text-lg-end">
+            <div class="h1 fz-150 common-white mb-0 text-scale-anim" aria-label="Vuriko Studio">Vuriko Studio</div>
+          </div>
+        </div>
       </div>
-      {[navigation,explore].map((items,i)=><div>
-        <h2>{i ? 'Informasi' : 'Jelajahi'}</h2>
-        {items.map(([label,href])=><a href={href}>{label}</a>)}
-      </div>)}
-    </div>
-    <div class="fine-v">
-      <span>© {new Date().getFullYear()} {studio.legalName}</span>
-      <a href="#atas">Kembali ke atas <i class="fa-regular fa-arrow-up"></i></a>
+      <div class="at-footer-copyright-area at-about-border pt-40 pb-40">
+        <div class="row align-items-center g-3">
+          <div class="col-lg-2">
+            <div class="at-footer-copyright-wrap">
+              <span class="at-footer-copyright">Vuriko Studio © <span id="year">{new Date().getFullYear()}</span></span>
+            </div>
+          </div>
+          <div class="col-lg-8">
+            <ul class="d-flex flex-wrap gap-lg-4 gap-3 ps-3">
+              {services.map(([label, slug]) => (
+                <li>
+                  <a href={servicePath(slug)} class="at-btn border-0 ps-2 pe-2 py-0 common-white opacity-50 bg-transparent rounded-0">
+                    <SwapLabel label={label} />
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </div>
+          <div class="col-lg-2">
+            <div class="at-footer-copyright-wrap text-lg-end">
+              <a href="/contact-2/" class="at-footer-copyright">{studio.legalName}</a>
+            </div>
+          </div>
+        </div>
+      </div>
     </div>
   </div>
+  <div class="bg-neutral-0 pt-10"></div>
 </footer>
+
+<style>
+  .text-scale-anim { font-weight: 700; letter-spacing: -.05em; }
+  .at-footer-area .alt-footer-link-item a { font-size: clamp(16px, 1.35vw, 22px); }
+  .at-footer-area .at-hero-social svg { margin-left: 3px; }
+  @media (max-width: 575px) {
+    .at-footer-area .container { padding-inline: 24px; }
+    .at-footer-area .text-scale-anim { font-size: 12.5vw; }
+    .at-footer-area img { display: none; }
+  }
+</style>

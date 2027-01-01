@@ -3,6 +3,7 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
 import Intro from '../../components/Intro.astro';
 import ContactCTA from '../../components/ContactCTA.astro';
 import ProjectGrid from '../../components/ProjectGrid.astro';
+import SwapLabel from '../../components/SwapLabel.astro';
 import { services, type Service } from '../../data/services';
 import { number, studio } from '../../data/studio';
 
@@ -21,30 +22,74 @@ interface Props {
 const { service, id } = Astro.props;
 const message = `Halo Vuriko Studio, saya ingin membahas layanan ${service.name} untuk tim kami.`;
 const contact = `${studio.whatsapp}?text=${encodeURIComponent(message)}`;
+const visuals = [110, 62, 97, 118, 7, 6, 98, 117];
+const slides = [0, 1, 3, 5, 7].map(offset => visuals[(id - 1 + offset) % visuals.length]);
 ---
 <BaseLayout title={service.name} description={service.summary}>
   <Intro label={`Layanan ${number(id)}`} title={service.name} description={service.summary}>
-    <a class="link-v" href="/services-1/">Semua layanan <i class="fa-regular fa-arrow-up-right" aria-hidden="true"></i></a>
+    <div class="at-hero-social style-2 justify-content-start mt-3">
+      <a href="/services-1/">Semua layanan <i class="fa-regular fa-arrow-up-right ms-1" aria-hidden="true"></i></a>
+    </div>
   </Intro>
-  <section class="wrap-v section-v">
-    <article class="prose">
-      <h2>Penerapan dalam pekerjaan sehari-hari</h2>
-      {service.paragraphs.map(paragraph => <p>{paragraph}</p>)}
-      <h2>Persiapan diskusi</h2>
-      <p>{service.preparation}</p>
-      <a class="action-v" href={contact}>
-        Bahas lewat WhatsApp <i class="fa-brands fa-whatsapp" aria-hidden="true"></i>
-      </a>
-    </article>
+  <div class="sec-2-services-details at-item-anime-area pb-100" aria-hidden="true">
+    <div class="swiper about-me-slider-active">
+      <div class="swiper-wrapper">
+        {slides.map(image => (
+          <div class="swiper-slide">
+            <div class="about-me-slider-thumb at-item-anime marque">
+              <img class="w-100 rounded-4" src={`/assets/imgs/pages/img-${image}.webp`} alt="" loading="lazy" decoding="async" />
+            </div>
+          </div>
+        ))}
+      </div>
+    </div>
+  </div>
+  <section class="sec-3-services-details pb-120">
+    <div class="container section-fix sec-6-home-11__layout pt-lg-5">
+      <div class="row gy-4">
+        <div class="col-lg-5">
+          <div class="section-title-pin">
+            <h2 class="h3 reveal-text mb-40">Penerapan dalam pekerjaan sehari-hari</h2>
+            <a class="at-btn" href={contact}><SwapLabel label="Bahas lewat WhatsApp" /></a>
+          </div>
+        </div>
+        <div class="col-xxl-6 col-lg-7 offset-xxl-1 p-relative">
+          <div class="scroll-section vertical-section section scroll-active-item">
+            <div class="wrapper">
+              <div class="list">
+                {[...service.paragraphs,service.preparation].map((paragraph,i) => (
+                  <div class="item bg-neutral-0 rounded-4 border-100 p-relative p-md-5 p-4">
+                    <div class="icon pb-20 neutral-500">[{number(i+1)}]</div>
+                    {i===service.paragraphs.length && <h3 class="h5 mb-4">Persiapan diskusi</h3>}
+                    <p class="mb-0 fz-font-lg">{paragraph}</p>
+                  </div>
+                ))}
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
   </section>
   {service.projectIds.length > 0 && (
-    <section class="wrap-v section-v">
-      <div class="section-heading">
-        <h2>Proyek terkait</h2>
-        <a class="link-v" href="/portfolio-1/">Semua proyek <i class="fa-regular fa-arrow-up-right" aria-hidden="true"></i></a>
+    <section class="container pb-100">
+      <div class="d-flex flex-wrap justify-content-between align-items-center gap-3 mb-40">
+        <h2 class="h3 reveal-text mb-0">Proyek terkait</h2>
+        <a class="at-btn" href="/portfolio-1/"><SwapLabel label="Semua proyek" /></a>
       </div>
       <ProjectGrid ids={service.projectIds} />
     </section>
   )}
   <ContactCTA />
 </BaseLayout>
+<style>
+  .about-me-slider-thumb img { aspect-ratio: 770/560; object-fit: cover; }
+  .at-btn { text-transform: none; }
+  .scroll-section .list { display: grid; gap: 1rem; }
+  .scroll-section .list .item { position: relative; height: auto; min-height: 0; }
+  @media (min-width: 992px) {
+    .section-fix { padding-top: 120px !important; }
+    .scroll-section .list { overflow: hidden; }
+    .scroll-section .list:has(.item[style]) .item { grid-area: 1/1; }
+  }
+</style>

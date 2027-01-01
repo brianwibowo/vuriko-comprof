@@ -1,12 +1,26 @@
 ---
+import SwapLabel from './SwapLabel.astro';
 interface Props { label: string; title: string; description: string }
 const { label, title, description } = Astro.props;
 ---
-<div class="intro-v">
-  <div class="wrap-v">
-    <span class="eyebrow">{label}</span>
-    <h1>{title}</h1>
-    <p>{description}</p>
-    <slot />
+<div class="sec-1-about pt-150 overflow-hidden">
+  <div class="container pb-60">
+    <div class="row align-items-center g-4">
+      <div class="col-12">
+        <span class="at-btn common-black bg-transparent mb-10 rounded-0 p-0 text-uppercase">
+          <SwapLabel label={label} />
+        </span>
+      </div>
+      <div class="col-lg-7">
+        <h1 class="section-title fw-600 lh-1 reveal-text mb-0">{title}</h1>
+      </div>
+      <div class="col-lg-5 ms-auto at_fade_anim">
+        <p class="h6 mb-0 fw-500">{description}</p>
+        <slot />
+      </div>
+    </div>
   </div>
 </div>
+<style>
+  h1 { overflow-wrap: anywhere; }
+</style>

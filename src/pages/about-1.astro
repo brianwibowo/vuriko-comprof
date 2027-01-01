@@ -3,47 +3,104 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import Intro from '../components/Intro.astro';
 import Stats from '../components/Stats.astro';
 import ContactCTA from '../components/ContactCTA.astro';
+import SwapLabel from '../components/SwapLabel.astro';
 import { studio } from '../data/studio';
+
+const history = [
+  { date: '29 September 2024', title: 'Mulai beroperasi', text: 'Vuriko Studio memulai kegiatan usaha di bidang pengembangan perangkat lunak.', url: '/services-1/' },
+  { date: '2 Juni 2025', title: 'Pendirian perseroan', text: `${studio.legalName} terdaftar sebagai badan hukum di Kota Semarang.`, url: '/contact-2/' },
+];
 ---
 <BaseLayout title="Tentang Vuriko Studio di Semarang" description="Kenali PT VURIKO DEVELOPER STUDIO, perusahaan perangkat lunak di Kota Semarang. Telusuri perjalanan, visi, dan misi Vuriko Studio sejak 2024.">
   <Intro label="Profil perusahaan" title="Tentang Vuriko Studio" description="Kami membantu tim riset, instansi, dan pelaku usaha mengubah data sehari-hari menjadi informasi yang bisa mereka pakai untuk mengambil keputusan." />
-  <section class="wrap-v section-v">
-    <div class="split-v">
-      <div>
-        <img width="120" height="120" src="/profil/logo.png" alt="Lambang PT Vuriko Developer Studio" />
-        <a class="link-v" href="/contact-2/">Identitas perusahaan <i class="fa-regular fa-arrow-up-right"></i></a>
-      </div>
-      <div>
-        <h2>Berawal di Kota Semarang</h2>
-        <p class="medium-v">Vuriko Studio adalah nama usaha {studio.legalName}, sebuah Perseroan Perorangan yang berkedudukan di Kota Semarang, Jawa Tengah.</p>
-        <p>Setiap organisasi punya cara sendiri untuk mencatat dan memeriksa data. Bagi pengajar, titik awalnya bisa berupa rubrik penilaian. Bagi peneliti pertanian, datanya datang dari sensor. Kami mempelajari cara pengguna membaca data tersebut sebelum merancang aplikasi.</p>
-        <dl class="info-v">
-          <div><dt>29 September 2024</dt><dd>Vuriko Studio memulai kegiatan usaha di bidang pengembangan perangkat lunak.</dd></div>
-          <div><dt>2 Juni 2025</dt><dd>{studio.legalName} terdaftar sebagai badan hukum di Kota Semarang.</dd></div>
-        </dl>
+  <div class="at-item-anime-area" aria-hidden="true">
+    <div class="swiper about-me-slider-active">
+      <div class="swiper-wrapper">
+        {[117,118,119,120].map(id => (
+          <div class="swiper-slide">
+            <div class="about-me-slider-thumb at-item-anime marque">
+              <img class="w-100 rounded-4" src={`/assets/imgs/pages/img-${id}.webp`} alt="" width="770" height="560" decoding="async" />
+            </div>
+          </div>
+        ))}
       </div>
     </div>
-    <Stats />
-  </section>
-  <section class="soft-v">
-    <div class="wrap-v section-v cards-v">
-      <div>
-        <span class="eyebrow">Visi</span>
-        <h2>Mitra teknologi jangka panjang</h2>
-        <p>Kami ingin menjadi mitra yang dipercaya organisasi untuk mengembangkan perangkat lunak yang bermanfaat dan tetap dapat digunakan seiring perubahan kebutuhan.</p>
-        <a class="link-v" href="/team/">Pendiri dan tim <i class="fa-regular fa-arrow-up-right"></i></a>
+  </div>
+  <Stats variant="about" />
+  <section class="sec-2-about block-journey pt-120 pb-120 bg-neutral-900 changeless">
+    <div class="container">
+      <div class="row align-items-end pb-60 gy-4">
+        <div class="col-lg-8 col-md-7">
+          <span class="at-btn text-white text-uppercase bg-transparent mb-10 rounded-0 p-0"><SwapLabel label="Perjalanan kami" /></span>
+          <h2 class="h3 text-white reveal-text">Berawal di Kota Semarang</h2>
+          <p class="text-white fz-font-lg mb-0">Vuriko Studio adalah nama usaha {studio.legalName}, sebuah Perseroan Perorangan yang berkedudukan di Kota Semarang, Jawa Tengah.</p>
+        </div>
+        <div class="col-lg-4 col-md-5 d-flex justify-content-md-end at_fade_anim" data-delay=".4" data-fade-from="bottom" data-ease="bounce">
+          <a class="at-btn bg-neutral-700" href="/contact-2/"><SwapLabel label="Identitas perusahaan" /></a>
+        </div>
       </div>
-      <div>
-        <span class="eyebrow">Misi</span>
-        <h2>Komitmen dalam setiap proyek</h2>
-        <ol class="list-v">
-          <li>Merancang aplikasi bersama orang yang menggunakannya setiap hari.</li>
-          <li>Menghubungkan data, perangkat, dan layanan agar pengguna dapat menelusuri asal setiap hasil.</li>
-          <li>Menguji fungsi utama dan membekali pengguna dengan panduan pengoperasian.</li>
-        </ol>
-        <a class="link-v" href="/about-2/">Pelajari cara kerja kami <i class="fa-regular fa-arrow-up-right"></i></a>
+      <div class="row g-4">
+        <div class="col-lg-4">
+          <div class="alt-portfolio-item at-hover-item">
+            <a href="/team/" class="alt-portfolio-thumb mb-15 p-relative fix d-block">
+              <img class="w-100 scale-img-from-to" data-value-1="1.5" data-value-2="1" src="/assets/imgs/pages/img-121.webp" alt="" width="553" height="666" loading="lazy" decoding="async" />
+              <div class="alt-portfolio-btn">
+                <span class="text-uppercase border px-3 py-1 rounded-pill text-white fz-font-label">Sejak 2024</span>
+              </div>
+              <span class="visually-hidden">Pendiri dan tim</span>
+            </a>
+            <a href="/team/" class="alt-portfolio-content d-flex justify-content-between align-items-center bg-neutral-700 gap-3">
+              <img src="/profil/logo.png" width="42" height="42" alt="Lambang PT Vuriko Developer Studio" />
+              <span class="h6 mb-0 text-white">Vuriko Studio</span>
+              <i class="fa-regular fa-arrow-up-right text-white" aria-hidden="true"></i>
+            </a>
+          </div>
+        </div>
+        <div class="col-lg-7 ms-auto pt-80">
+          <ol class="journey-list">
+            {history.map(entry => (
+              <li class="journey-list__item scroll-move-up">
+                <span class="journey-list__date">{entry.date}</span>
+                <div class="journey-list__body">
+                  <h3 class="h6 journey-list__title">{entry.title}</h3>
+                  <p class="journey-list__desc">{entry.text}</p>
+                </div>
+                <a href={entry.url} class="journey-list__link" aria-label={entry.title}><i class="fa-regular fa-arrow-up-right" aria-hidden="true"></i></a>
+              </li>
+            ))}
+          </ol>
+          <p class="text-white fz-font-lg mt-40 at_fade_anim">Setiap organisasi punya cara sendiri untuk mencatat dan memeriksa data. Bagi pengajar, titik awalnya bisa berupa rubrik penilaian. Bagi peneliti pertanian, datanya datang dari sensor. Kami mempelajari cara pengguna membaca data tersebut sebelum merancang aplikasi.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+  <section class="sec-3-about bg-neutral-50 pt-120 pb-120">
+    <div class="container">
+      <div class="row gy-5">
+        <div class="col-lg-5">
+          <span class="at-btn common-black text-uppercase bg-transparent p-0 mb-10"><SwapLabel label="Visi" /></span>
+          <h2 class="h3 reveal-text mb-30">Mitra teknologi jangka panjang</h2>
+          <p class="fz-font-lg mb-30">Kami ingin menjadi mitra yang dipercaya organisasi untuk mengembangkan perangkat lunak yang bermanfaat dan tetap dapat digunakan seiring perubahan kebutuhan.</p>
+          <a class="at-btn" href="/team/"><SwapLabel label="Pendiri dan tim" /></a>
+        </div>
+        <div class="col-lg-6 ms-auto">
+          <span class="at-btn common-black text-uppercase bg-transparent p-0 mb-10"><SwapLabel label="Misi" /></span>
+          <h2 class="h3 reveal-text mb-30">Komitmen dalam setiap proyek</h2>
+          <ol class="fz-font-lg mb-30 ps-4">
+            <li class="at_fade_anim mb-2">Merancang aplikasi bersama orang yang menggunakannya setiap hari.</li>
+            <li class="at_fade_anim mb-2">Menghubungkan data, perangkat, dan layanan agar pengguna dapat menelusuri asal setiap hasil.</li>
+            <li class="at_fade_anim mb-2">Menguji fungsi utama dan membekali pengguna dengan panduan pengoperasian.</li>
+          </ol>
+          <a class="at-btn" href="/about-2/"><SwapLabel label="Pelajari cara kerja kami" /></a>
+        </div>
       </div>
     </div>
   </section>
   <ContactCTA />
 </BaseLayout>
+<style>
+  .journey-list .journey-list__body { max-width: none; }
+  .journey-list .journey-list__desc { margin-bottom: 0; }
+  .journey-list .journey-list__item { padding-block: 32px; }
+  .sec-3-about ol { list-style: decimal; }
+</style>

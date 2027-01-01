@@ -1,23 +1,50 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
-import Intro from '../components/Intro.astro';
 import ContactCTA from '../components/ContactCTA.astro';
+import HomeTicker from '../components/HomeTicker.astro';
+import SwapLabel from '../components/SwapLabel.astro';
 import { studio, projectPath } from '../data/studio';
-const description = 'Apriansyah Wibowo memimpin Vuriko Studio dan ikut mengembangkan perangkat lunak, dari aplikasi desktop hingga sistem pertanian cerdas.';
+const description = `${studio.founder} memimpin Vuriko Studio dan ikut mengembangkan perangkat lunak, dari aplikasi desktop hingga sistem pertanian cerdas.`;
 ---
 <BaseLayout title={studio.founder+' — Pendiri dan CEO'} description={description} image="/profil/apriansyah-wibowo.jpg">
-  <Intro label="Pendiri dan CEO Vuriko Studio" title={studio.founder} description={description} />
-  <section class="wrap-v section-v split-v portrait-v">
-    <img width="311" height="468" src="/profil/apriansyah-wibowo.jpg" alt={studio.founder} />
-    <article class="prose">
-      <h2>Pengalaman pengembangan</h2>
-      <p>Saat magang di PT Indonesian Cloud, Apriansyah mengembangkan asisten AI untuk aplikasi pertanian dan portal pengelolaan server. Bersama Bapak Pucung Studio, ia mengembangkan sistem daur ulang berbasis IoT dan aplikasi desktop untuk museum.</p>
-      <p>Sejak Juli 2025, ia terlibat sebagai Full Stack Developer dalam riset RIIM BRIN 2025 bersama Prof. Dr. Subiyanto, S.T., M.T. Tim ini meneliti pemantauan dan pengendalian pertanian dalam ruang dengan AIoT serta energi terbarukan.</p>
-      <a class="link-v" href={projectPath(1)}>Pelajari riset pertanian <i class="fa-regular fa-arrow-up-right"></i></a>
-      <h2>Prestasi dan kegiatan</h2>
-      <p>Apriansyah meraih lebih dari 20 penghargaan dalam kompetisi nasional dan menjadi pembicara di lebih dari 25 forum. Ia mengikuti program Mobile Development di Bangkit Academy dan menjadi Google Student Ambassador di Universitas Negeri Semarang pada 2025–2026.</p>
-      <a class="link-v" href="/team/">Kenali tim Vuriko <i class="fa-regular fa-arrow-up-right"></i></a>
-    </article>
+  <div class="pt-100"></div>
+  <section class="sec-1-team-details overflow-hidden border-top-100 pt-100 pb-100">
+    <div class="container">
+      <div class="row gy-5">
+        <div class="col-lg-5 col-md-7">
+          <div class="card_case__studies-list card_case__studies-list--row">
+            <div class="card_case__studies-card card_case__studies-card--overlay bg-neutral-100">
+              <div class="card_case__studies-avatar rounded-3 fix anim-zoomin">
+                <img class="img-cover rounded-3" src="/profil/apriansyah-wibowo.jpg" alt={studio.founder} width="311" height="468" decoding="async" />
+              </div>
+              <div class="card_case__studies-footer mt-10 bg-neutral-0 flex-wrap">
+                <span class="h5 card_case__studies-footer-title neutral-900 mb-0">{studio.founder}</span>
+                <span class="card_case__studies-link neutral-900">Pendiri dan CEO</span>
+              </div>
+            </div>
+          </div>
+        </div>
+        <article class="col-xxl-6 col-lg-7 mx-auto">
+          <a href="/team/" class="at-btn common-black text-uppercase bg-transparent mb-10 rounded-0 p-0">
+            <SwapLabel label="Pendiri dan CEO Vuriko Studio" />
+          </a>
+          <h1 class="reveal-text mb-40 h3">{studio.founder}</h1>
+          <p class="fw-500 fz-font-lg neutral-900 mb-40">{description}</p>
+          <div class="block-content mb-50">
+            <h2 class="h6 fw-600 mb-25 reveal-text">Pengalaman pengembangan</h2>
+            <p class="fz-font-lg">Saat magang di PT Indonesian Cloud, Apriansyah mengembangkan asisten AI untuk aplikasi pertanian dan portal pengelolaan server. Bersama Bapak Pucung Studio, ia mengembangkan sistem daur ulang berbasis IoT dan aplikasi desktop untuk museum.</p>
+            <p class="fz-font-lg mb-25">Sejak Juli 2025, ia terlibat sebagai Full Stack Developer dalam riset RIIM BRIN 2025 bersama Prof. Dr. Subiyanto, S.T., M.T. Tim ini meneliti pemantauan dan pengendalian pertanian dalam ruang dengan AIoT serta energi terbarukan.</p>
+            <a class="at-btn" href={projectPath(1)}><SwapLabel label="Pelajari riset pertanian" /></a>
+          </div>
+          <div class="block-content">
+            <h2 class="h6 fw-600 mb-25 reveal-text">Prestasi dan kegiatan</h2>
+            <p class="fz-font-lg mb-25">Apriansyah meraih lebih dari 20 penghargaan dalam kompetisi nasional dan menjadi pembicara di lebih dari 25 forum. Ia mengikuti program Mobile Development di Bangkit Academy dan menjadi Google Student Ambassador di Universitas Negeri Semarang pada 2025–2026.</p>
+            <a class="at-btn" href="/team/"><SwapLabel label="Kenali tim Vuriko" /></a>
+          </div>
+        </article>
+      </div>
+    </div>
   </section>
+  <HomeTicker items={['Pengembangan aplikasi','Pertanian cerdas','Internet of Things','Kecerdasan buatan','Riset']} />
   <ContactCTA />
 </BaseLayout>

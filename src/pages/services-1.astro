@@ -3,17 +3,52 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import Intro from '../components/Intro.astro';
 import ContactCTA from '../components/ContactCTA.astro';
 import ServiceList from '../components/ServiceList.astro';
+import SwapLabel from '../components/SwapLabel.astro';
+import { projects } from '../data/projects';
 
 const description = 'Kami membangun situs web, aplikasi seluler dan desktop, serta sistem yang terhubung dengan sensor dan AI. Kami juga bisa menambah fitur dan merawat aplikasi yang sudah Anda gunakan.';
+const gallery = [[4, 11, 2, 7, 5], [1, 6, 9, 10, 3], [12, 13, 14, 8, 4]];
 ---
 <BaseLayout title="Layanan pengembangan dan pemeliharaan perangkat lunak" description={description}>
   <Intro label="Layanan" title="Aplikasi untuk riset, instansi, dan bisnis" description={description} />
-  <section class="wrap-v section-v">
-    <div class="section-heading">
-      <h2>Layanan kami</h2>
-      <a class="link-v" href="/about-3/">Teknologi yang kami gunakan <i class="fa-regular fa-arrow-up-right" aria-hidden="true"></i></a>
+  <div class="at-banner-thumb overflow-hidden scale-up-img">
+    <img class="img-cover scale-up studio-light" data-speed=".4" src="/assets/imgs/pages/img-28.webp" alt="" width="1900" height="807" />
+  </div>
+  <ServiceList />
+  <section class="sec-5-about pb-65">
+    <div class="container d-flex justify-content-between flex-wrap align-items-center mb-30 gap-3">
+      <h2 class="h3 reveal-text mb-0">Contoh penerapan</h2>
+      <a class="at-btn" href="/portfolio-1/"><SwapLabel label="Lihat portofolio" /></a>
     </div>
-    <ServiceList />
+    <div class="mg-gallery-area fix" aria-hidden="true">
+      <div class="container-fluid container-2200">
+        <div class="at-gallery-wrapper">
+          <div class="row gx-lg-4 gx-2">
+            {gallery.map((column,i) => (
+              <div class="col-4">
+                <div class="at-gallery-item-wrapper" data-speed={i===1 ? '1.18' : '.75'}>
+                  {column.map(id => (
+                    <div class="at-gallery-item mb-2 mb-lg-4">
+                      <img class="w-100" src={projects[id-1].image} alt="" loading="lazy" decoding="async" />
+                    </div>
+                  ))}
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+      </div>
+    </div>
   </section>
   <ContactCTA />
 </BaseLayout>
+<style>
+  .at-gallery-wrapper { height: min(60vw, 980px); background: var(--at-neutral-50); }
+  .at-gallery-item-wrapper { margin-top: -22%; }
+  .at-gallery-item img { aspect-ratio: 1.7; object-fit: cover; object-position: top; }
+  .at-gallery-item:nth-child(3) img { aspect-ratio: 1; }
+  .at-gallery-item-wrapper > :is(:first-child,:last-child) img { object-position: center; }
+  @media (max-width: 767px) {
+    .at-gallery-item, .at-gallery-item img, .at-gallery-wrapper { border-radius: 8px; }
+  }
+</style>

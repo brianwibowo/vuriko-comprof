@@ -11,8 +11,6 @@
   --navy: #002d64;
   --aqua: var(--at-theme-primary);
 }
-/* Keep the original parallax layer and its shading in the studio's blue. */
-.at-hero-bg img.layer { filter: hue-rotate(218deg) saturate(1.3) brightness(1.18); }
 .studio-light { filter: hue-rotate(207deg) saturate(1.15); }
 .at-hero-button > img { filter: brightness(0) saturate(100%) invert(15%) sepia(54%) saturate(2479%) hue-rotate(193deg) brightness(88%); }
 [data-bs-theme=dark] .profile-v { --blue: #78b8ff; }

@@ -5,6 +5,7 @@ import ContactCTA from '../../components/ContactCTA.astro';
 import ProjectGrid from '../../components/ProjectGrid.astro';
 import SwapLabel from '../../components/SwapLabel.astro';
 import { services, type Service } from '../../data/services';
+import { serviceImages } from '../../data/serviceImages';
 import { number, studio } from '../../data/studio';
 
 export function getStaticPaths() {
@@ -22,8 +23,7 @@ interface Props {
 const { service, id } = Astro.props;
 const message = `Halo Vuriko Studio, saya ingin membahas layanan ${service.name} untuk tim kami.`;
 const contact = `${studio.whatsapp}?text=${encodeURIComponent(message)}`;
-const visuals = [110, 62, 97, 118, 7, 6, 98, 117];
-const slides = [0, 1, 3, 5, 7].map(offset => visuals[(id - 1 + offset) % visuals.length]);
+const slides = serviceImages(service);
 ---
 <BaseLayout title={service.name} description={service.summary}>
   <Intro label={`Layanan ${number(id)}`} title={service.name} description={service.summary}>
@@ -31,13 +31,14 @@ const slides = [0, 1, 3, 5, 7].map(offset => visuals[(id - 1 + offset) % visuals
       <a href="/services-1/">Semua layanan <i class="fa-regular fa-arrow-up-right ms-1" aria-hidden="true"></i></a>
     </div>
   </Intro>
-  <div class="sec-2-services-details at-item-anime-area pb-100" aria-hidden="true">
+  <div class="sec-2-services-details at-item-anime-area pb-100">
     <div class="swiper about-me-slider-active">
       <div class="swiper-wrapper">
         {slides.map(image => (
           <div class="swiper-slide">
-            <div class="about-me-slider-thumb at-item-anime marque">
-              <img class="w-100 rounded-4" src={`/assets/imgs/pages/img-${image}.webp`} alt="" loading="lazy" decoding="async" />
+            <div class:list={['about-me-slider-thumb at-item-anime marque rounded-4', { 'project-preview': image.project }]}
+              style={image.project ? { '--preview': `url("${image.src}")` } : undefined}>
+              <img class="w-100 rounded-4" src={image.src} alt={image.alt} loading="lazy" decoding="async" />
             </div>
           </div>
         ))}
@@ -84,6 +85,22 @@ const slides = [0, 1, 3, 5, 7].map(offset => visuals[(id - 1 + offset) % visuals
 </BaseLayout>
 <style>
   .about-me-slider-thumb img { aspect-ratio: 770/560; object-fit: cover; }
+  .project-preview { position: relative; overflow: hidden; background: #002d64; }
+  .project-preview::before {
+    content: "";
+    position: absolute;
+    inset: -12%;
+    background: var(--preview) center / cover;
+    filter: blur(20px);
+    opacity: .58;
+  }
+  .project-preview img {
+    position: relative;
+    display: block;
+    object-fit: contain;
+    padding: 5%;
+    filter: drop-shadow(0 10px 16px rgb(0 15 45 / 30%));
+  }
   .at-btn { text-transform: none; }
   .scroll-section .list { display: grid; gap: 1rem; }
   .scroll-section .list .item { position: relative; height: auto; min-height: 0; }

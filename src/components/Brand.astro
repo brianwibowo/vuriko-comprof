@@ -4,15 +4,16 @@ const { light = false } = Astro.props;
 ---
 <a href="/" aria-label="Vuriko Studio, beranda">
   <img
-    data-width="30"
-    width="30"
-    height="33"
-    src={light ? '/assets/imgs/template/logo/favicon-dark.svg' : '/assets/imgs/template/logo/favicon.svg'}
+    class="studio-icon"
+    width="34"
+    height="34"
+    src="/profil/vuriko-96.png"
     alt=""
   />
   <span class:list={['h6 fw-700 fz-24 mb-0', { 'text-white': light }]}>Vuriko</span>
 </a>
 
 <style>
-  :global([data-bs-theme=dark] .at-header-logo.changeless) img { filter: none; }
+  a:has(.studio-icon) { gap: 7px; }
+  img.studio-icon { border-radius: 24%; filter: none; flex-shrink: 0; }
 </style>

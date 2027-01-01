@@ -1,27 +1,22 @@
 ---
 import { projects } from '../data/projects';
 import { projectPath, number } from '../data/studio';
+import ProjectCover from './ProjectCover.astro';
 
 interface Props { ids?: number[]; stacked?: boolean }
 const { ids = projects.map((_,i) => i+1), stacked = false } = Astro.props;
 
-const homeArt = [11, 12, 13, 14];
-const backdrops = [33, 8, 86, 107, 76, 28, 50, 32, 87, 22, 29, 31, 53, 92];
 ---
 <div class:list={stacked ? 'home-projects' : 'row gy-5 gx-4 justify-content-center'}>
-  {ids.map((id, index) => {
+  {ids.map(id => {
     const project = projects[id - 1];
     const href = projectPath(id);
-    const art = stacked ? homeArt[index] : backdrops[id-1];
     return (
       <article class:list={['mg-portfolio-item', stacked ? 'mb-55' : 'col-lg-6']} data-category={project.category}>
         <div class="mg-portfolio-thumb anim-zoomin not-hide-cursor">
           <a class="cursor-hide at-hover-parallax" href={href} aria-label={'Lihat ' + project.name}
             data-cursor="Lihat proyek" data-parallax-strength="9">
-            <img class="project-art" data-speed=".8" src={`/assets/imgs/pages/img-${art ?? 33}.webp`}
-              alt="" loading="lazy" decoding="async" />
-            <img class="project-image" data-parallax-target src={project.image}
-              alt={project.alt} loading="lazy" decoding="async" />
+            <ProjectCover {project} />
           </a>
         </div>
         <div class="mg-portfolio-content cs-portfolio-content d-flex align-items-center flex-wrap justify-content-between gap-3">
@@ -46,36 +41,15 @@ const backdrops = [33, 8, 86, 107, 76, 28, 50, 32, 87, 22, 29, 31, 53, 92];
 <style>
   .mg-portfolio-thumb a {
     position: relative;
-    display: grid;
-    place-items: center;
+    display: block;
     aspect-ratio: 845 / 641;
     background-color: var(--at-neutral-100);
-  }
-  .mg-portfolio-thumb img { position: absolute; }
-  .mg-portfolio-thumb .project-art {
-    width: 100%;
-    height: 135%;
-    object-fit: cover;
-    transition: filter .4s ease, scale .4s ease;
-  }
-  .mg-portfolio-thumb .project-image {
-    width: 82%;
-    height: 82%;
-    object-fit: contain;
-    filter: drop-shadow(0 12px 24px rgb(0 0 0 / 28%));
-    transition: opacity .4s ease, scale .4s ease;
   }
   .project-caption { flex: 1 1 16rem; }
   .project-caption h3 a { display: inline-flex; flex-wrap: wrap; column-gap: .24em; }
   .at-title-text { line-height: 1.05; overflow: hidden; }
   .mg-portfolio-content .cs-portfolio-tag { width: auto; }
-  .home-projects .project-art { filter: blur(10px) brightness(.72); scale: 1.1; }
-  @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
-    .home-projects a:not(:hover, :focus-visible) .project-art { filter: none; scale: 1; }
-    .home-projects a:not(:hover, :focus-visible) .project-image { opacity: 0; scale: .92; }
-  }
   @media (prefers-reduced-motion: reduce) {
     .at-title-text :global(.char) { translate: none; transition: none; }
-    .project-image, .project-art { transform: none !important; }
   }
 </style>

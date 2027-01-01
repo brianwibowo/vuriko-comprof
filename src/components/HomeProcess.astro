@@ -1,5 +1,6 @@
 ---
 import { steps } from '../data/services';
+import { stepImages } from '../data/serviceImages';
 import { number } from '../data/studio';
 ---
 <div class="container-2200">
@@ -45,7 +46,7 @@ import { number } from '../data/studio';
                     <div class="rectangular"></div>
                     <div class="testimonial-top d-flex align-items-center justify-content-between">
                       <div class="testimonial-top-left-img">
-                        <img src={'/assets/imgs/pages/img-'+[3,4,7,6,9,10][i]+'.webp'} alt="" width="85" height="85" loading="lazy" />
+                        <img src={stepImages[i]} alt="" width="85" height="85" loading="lazy" decoding="async" />
                       </div>
                       <span class="h3 neutral-0">{number(i+1)}</span>
                     </div>

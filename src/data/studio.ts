@@ -1,3 +1,6 @@
+const city = 'Jakarta Selatan';
+const region = 'DKI Jakarta';
+
 export const studio = {
   legalName: 'PT VURIKO DEVELOPER STUDIO',
   founder: 'Apriansyah Wibowo',
@@ -5,8 +8,10 @@ export const studio = {
   whatsapp: 'https://wa.me/6281228984691',
   email: 'wibowo.work12@gmail.com',
   instagram: 'https://www.instagram.com/vuriko.studio/',
-  address: 'Gang Slekor II, Patemon, Gunungpati, Kota Semarang, Jawa Tengah 50228',
-  overview: 'Vuriko Studio di Semarang mengembangkan situs web, aplikasi seluler dan desktop, sistem informasi, serta solusi AI dan IoT untuk riset, instansi, dan bisnis.',
+  city,
+  region,
+  address: `${city}, ${region}`,
+  overview: `Vuriko Studio di ${city} mengembangkan situs web, aplikasi seluler dan desktop, sistem informasi, serta solusi AI dan IoT untuk riset, instansi, dan bisnis.`,
 };
 
 export const facts = [

@@ -1,18 +1,16 @@
 ---
 import { studio } from '../data/studio';
 import SwapLabel from './SwapLabel.astro';
+import Brand from './Brand.astro';
 ---
 <section class="at-banner-thumb fix w-100 scale-up-img p-relative changeless">
   <img data-speed="0.4" class="img-cover scale-up" src="/assets/imgs/pages/img-22.webp" alt="" width="1920" height="697" loading="lazy" decoding="async" />
   <div class="container p-relative">
     <div class="d-flex justify-content-between align-items-center">
       <div class="at-header-logo">
-        <a href="/">
-          <img width="30" src="/assets/imgs/template/logo/favicon-dark.svg" alt="" />
-          <span class="h6 fw-700 fz-24 text-white mb-0">Vuriko</span>
-        </a>
+        <Brand light />
       </div>
-      <span class="border px-3 py-1 rounded-pill common-white fz-font-md">Semarang, Indonesia</span>
+      <span class="border px-3 py-1 rounded-pill common-white fz-font-md">{studio.city}, Indonesia</span>
     </div>
     <div class="row align-items-end gy-4">
       <div class="col-lg-6 col-md-7">

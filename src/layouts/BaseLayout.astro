@@ -56,8 +56,9 @@ const scripts = [
 ];
 const organization = {
   '@context':'https://schema.org', '@type':'Organization', name:'Vuriko Studio',
-  legalName: studio.legalName, url:site.href, logo:new URL('/profil/logo.png',site).href,
-  telephone:'+6281228984691', email:studio.email, address:studio.address, sameAs:[studio.instagram],
+  legalName: studio.legalName, url:site.href, logo:new URL('/profil/vuriko-icon.png',site).href,
+  telephone:'+6281228984691', email:studio.email, sameAs:[studio.instagram],
+  address: { '@type': 'PostalAddress', addressLocality: studio.city, addressRegion: studio.region, addressCountry: 'ID' },
 };
 ---
 <!doctype html>
@@ -76,7 +77,9 @@ const organization = {
     <meta property="og:description" content={description} />
     <meta property="og:url" content={canonical} />
     <meta property="og:image" content={new URL(image,site)} />
-    <link rel="icon" type="image/png" href="/profil/logo.png" />
+    <link rel="icon" type="image/x-icon" href="/favicon.ico" sizes="16x16 32x32 48x48 64x64" />
+    <link rel="icon" type="image/png" href="/profil/vuriko-96.png" sizes="96x96" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" sizes="180x180" />
     <script type="application/ld+json" set:html={JSON.stringify(organization)} />
     <script is:inline>
       try {
@@ -85,7 +88,7 @@ const organization = {
       } catch {}
     </script>
     {[...new Set(styles)].map(href => <link rel="stylesheet" href={href} />)}
-    <link rel="stylesheet" href="/profil/site.css?v=2" />
+    <link rel="stylesheet" href="/profil/site.css?v=3" />
   </head>
   <body id="atas" class:list={['at-magic-cursor', bodyClass, { 'immersive-v': immersive }]}>
     <a class="skip-v" href="#main">Lewati ke konten</a>

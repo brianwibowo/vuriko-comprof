@@ -1,6 +1,7 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import ContactCTA from './ContactCTA.astro';
+import ProjectCover from './ProjectCover.astro';
 import { projects } from '../data/projects';
 import { number, projectPath } from '../data/studio';
 
@@ -43,7 +44,9 @@ const adjacent = [
           </div>
           <div class="col-lg-5">
             <div class:list={['sec-1-portfolio-details-3__portrait', { landscape: id !== 2 && id !== 9 }]}>
-              <img class="anim-zoomin" src={project.image} alt={project.alt} fetchpriority="high" />
+              <div class="anim-zoomin at-hover-parallax" data-parallax-strength="7">
+                <ProjectCover {project} priority />
+              </div>
             </div>
           </div>
         </div>
@@ -92,7 +95,9 @@ const adjacent = [
             <div class="col-md-6 at_fade_anim" data-delay={i ? '.25' : '.1'}>
               <a href={projectPath(index+1)} class="sec-8-portfolio-details-3__card at-image-hover d-block">
                 <figure class="sec-8-portfolio-details-3__thumb">
-                  <img class="anim-zoomin" src={item.image} alt={item.alt} loading="lazy" decoding="async" />
+                  <div class="anim-zoomin at-hover-parallax" data-parallax-strength="9">
+                    <ProjectCover project={item} />
+                  </div>
                 </figure>
                 <div class="sec-8-portfolio-details-3__meta">
                   <span class="sec-8-portfolio-details-3__tag fz-font-label text-uppercase fw-600">{label}</span>
@@ -124,10 +129,7 @@ const adjacent = [
   .sec-1-portfolio-details-3__demo { max-width: 100%; overflow-wrap: anywhere; }
   .sec-1-portfolio-details-3__demo svg { flex: none; }
   .sec-1-portfolio-details-3__portrait.landscape { aspect-ratio: 4/3; }
-  .sec-1-portfolio-details-3__portrait img, .sec-8-portfolio-details-3__thumb img {
-    object-fit: contain;
-    padding: 5%;
-  }
+  .anim-zoomin.at-hover-parallax { position: absolute; inset: 0; }
   .sec-8-portfolio-details-3__name { overflow-wrap: anywhere; }
   @media (max-width: 991px) {
     .sec-1-portfolio-details-3 { padding-top: 120px; }

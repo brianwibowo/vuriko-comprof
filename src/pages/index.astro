@@ -14,7 +14,7 @@ import ContactCTA from '../components/ContactCTA.astro';
 import { studio } from '../data/studio';
 import { technologies } from '../data/services';
 ---
-<BaseLayout title="Vuriko Studio — Pengembangan Perangkat Lunak di Semarang" description={studio.overview}>
+<BaseLayout title={`Vuriko Studio — Pengembangan Perangkat Lunak di ${studio.city}`} description={studio.overview}>
   <HomeHero />
   <HomeAbout />
   <HomeTicker items={technologies.flatMap(group => group.tools.slice(0, 2))} />

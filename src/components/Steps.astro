@@ -1,7 +1,7 @@
 ---
 import { steps } from '../data/services';
+import { stepImages } from '../data/serviceImages';
 import { number } from '../data/studio';
-const images = [117, 110, 97, 118, 98, 119];
 ---
 <section class="sec-2-about p-relative bg-neutral-50 pb-100">
   <div class="container section-fix sec-6-home-11__layout">
@@ -15,7 +15,7 @@ const images = [117, 110, 97, 118, 98, 119];
                 <div class="row gy-4 gx-xxl-5 align-items-center">
                   <div class="col-xxl-4 col-lg-5 order-lg-1 order-2">
                     <div class="process-card__img-wrap rounded-3 overflow-hidden">
-                      <img class="img-cover" src={`/assets/imgs/pages/img-${images[i]}.webp`} alt="" loading="lazy" decoding="async" />
+                      <img class="img-cover" src={stepImages[i]} alt="" loading="lazy" decoding="async" />
                     </div>
                   </div>
                   <div class="col-xxl-8 col-lg-7 order-lg-2 order-1">

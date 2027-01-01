@@ -8,10 +8,10 @@ import { studio } from '../data/studio';
 
 const history = [
   { date: '29 September 2024', title: 'Mulai beroperasi', text: 'Vuriko Studio memulai kegiatan usaha di bidang pengembangan perangkat lunak.', url: '/services-1/' },
-  { date: '2 Juni 2025', title: 'Pendirian perseroan', text: `${studio.legalName} terdaftar sebagai badan hukum di Kota Semarang.`, url: '/contact-2/' },
+  { date: '2 Juni 2025', title: 'Pendirian perseroan', text: `${studio.legalName} terdaftar sebagai badan hukum.`, url: '/contact-2/' },
 ];
 ---
-<BaseLayout title="Tentang Vuriko Studio di Semarang" description="Kenali PT VURIKO DEVELOPER STUDIO, perusahaan perangkat lunak di Kota Semarang. Telusuri perjalanan, visi, dan misi Vuriko Studio sejak 2024.">
+<BaseLayout title={`Tentang Vuriko Studio di ${studio.city}`} description={`Kenali PT VURIKO DEVELOPER STUDIO, perusahaan perangkat lunak di ${studio.city}. Telusuri perjalanan, visi, dan misi Vuriko Studio sejak 2024.`}>
   <Intro label="Profil perusahaan" title="Tentang Vuriko Studio" description="Kami membantu tim riset, instansi, dan pelaku usaha mengubah data sehari-hari menjadi informasi yang bisa mereka pakai untuk mengambil keputusan." />
   <div class="at-item-anime-area" aria-hidden="true">
     <div class="swiper about-me-slider-active">
@@ -32,8 +32,8 @@ const history = [
       <div class="row align-items-end pb-60 gy-4">
         <div class="col-lg-8 col-md-7">
           <span class="at-btn text-white text-uppercase bg-transparent mb-10 rounded-0 p-0"><SwapLabel label="Perjalanan kami" /></span>
-          <h2 class="h3 text-white reveal-text">Berawal di Kota Semarang</h2>
-          <p class="text-white fz-font-lg mb-0">Vuriko Studio adalah nama usaha {studio.legalName}, sebuah Perseroan Perorangan yang berkedudukan di Kota Semarang, Jawa Tengah.</p>
+          <h2 class="h3 text-white reveal-text">Vuriko Studio sejak 2024</h2>
+          <p class="text-white fz-font-lg mb-0">Vuriko Studio adalah nama usaha {studio.legalName}, sebuah Perseroan Perorangan. Tim kami bekerja dari {studio.address}.</p>
         </div>
         <div class="col-lg-4 col-md-5 d-flex justify-content-md-end at_fade_anim" data-delay=".4" data-fade-from="bottom" data-ease="bounce">
           <a class="at-btn bg-neutral-700" href="/contact-2/"><SwapLabel label="Identitas perusahaan" /></a>
@@ -43,7 +43,7 @@ const history = [
         <div class="col-lg-4">
           <div class="alt-portfolio-item at-hover-item">
             <a href="/team/" class="alt-portfolio-thumb mb-15 p-relative fix d-block">
-              <img class="w-100 scale-img-from-to" data-value-1="1.5" data-value-2="1" src="/assets/imgs/pages/img-121.webp" alt="" width="553" height="666" loading="lazy" decoding="async" />
+              <img class="w-100 scale-img-from-to" data-value-1="1.5" data-value-2="1" src="/profil/rancangan.webp" alt="" width="1122" height="1402" loading="lazy" decoding="async" />
               <div class="alt-portfolio-btn">
                 <span class="text-uppercase border px-3 py-1 rounded-pill text-white fz-font-label">Sejak 2024</span>
               </div>

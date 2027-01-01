@@ -35,7 +35,7 @@ import { studio } from '../data/studio';
           <div class="d-flex flex-column gap-2">
             <div class="at-image-hover p-relative rounded-4 overflow-hidden">
               <div class="anim-zoomin">
-                <img class="zoom-blur-image img-cover" src="/assets/imgs/pages/img-15.webp" alt="" width="553" height="310" loading="lazy" decoding="async">
+                <img class="zoom-blur-image img-cover hardware" src="/profil/pengujian.webp" alt="Pengujian rangkaian mikrokontroler" width="1586" height="992" loading="lazy" decoding="async">
               </div>
               <span class="h4 fw-700 text-white position-absolute bottom-0 start-0 m-4">Vuriko</span>
               <div class="content position-absolute top-0 end-0 m-4">
@@ -44,7 +44,7 @@ import { studio } from '../data/studio';
             </div>
             <div class="at-image-hover p-relative rounded-4 overflow-hidden">
               <div class="anim-zoomin">
-                <img class="zoom-blur-image img-cover" src="/assets/imgs/pages/img-16.webp" alt="" width="553" height="457" loading="lazy" decoding="async">
+                <img class="zoom-blur-image img-cover" src="/assets/imgs/pages/img-97.webp" alt="" width="408" height="360" loading="lazy" decoding="async">
               </div>
               <div class="content">
                 <a class="h6 common-white position-absolute bottom-0 start-0 m-4" href={studio.whatsapp}>Ceritakan kebutuhan Anda lewat WhatsApp<br />{studio.phone}</a>
@@ -110,6 +110,8 @@ import { studio } from '../data/studio';
   </div>
 </div>
 <style>
+  img.zoom-blur-image { height: auto; aspect-ratio: 553/457; object-fit: cover; }
+  img.hardware { aspect-ratio: 553/310; }
   .at-image-hover .anim-zoomin { position: relative; }
   .at-image-hover .anim-zoomin::after {
     content: "";

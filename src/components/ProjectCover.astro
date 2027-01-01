@@ -1,0 +1,67 @@
+---
+import type { Project } from '../data/projects';
+
+interface Props {
+  project: Project;
+  priority?: boolean;
+}
+const { project, priority = false } = Astro.props;
+const portrait = project.slug === 'playfunbox' || project.slug === 'king-gym';
+const loading = priority ? 'eager' : 'lazy';
+---
+<div class="project-cover">
+  <img class:list={['project-image', { portrait }]} data-parallax-target
+    src={project.image} alt={project.alt} loading={loading} decoding="async"
+    fetchpriority={priority ? 'high' : undefined} />
+  <img class="project-art" data-speed=".8" aria-hidden="true"
+    src={project.image} alt="" loading={loading} decoding="async" />
+</div>
+<style>
+  .project-cover {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+    isolation: isolate;
+    background: #002d64;
+  }
+  /* Only the decorative copy is cropped. The full project stays legible on top. */
+  .project-cover .project-art {
+    position: absolute;
+    z-index: -2;
+    inset: -22% -12%;
+    width: 124%;
+    max-width: none;
+    height: 144%;
+    object-fit: cover;
+    filter: blur(20px) saturate(1.25);
+    opacity: .78;
+    transition: none;
+  }
+  .project-cover::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: linear-gradient(145deg, rgb(218 237 255 / 22%), transparent 45%, rgb(0 22 57 / 42%));
+  }
+  .project-cover .project-image {
+    position: absolute;
+    inset: 0;
+    margin: auto;
+    width: 89%;
+    height: auto;
+    max-height: 89%;
+    object-fit: contain;
+    border-radius: clamp(4px, .65vw, 10px);
+    filter: drop-shadow(0 10px 18px rgb(0 13 35 / 26%));
+    transition: none;
+  }
+  .project-cover .project-image.portrait {
+    width: auto;
+    max-width: 89%;
+    height: 89%;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .project-image, .project-art { transform: none !important; }
+  }
+</style>

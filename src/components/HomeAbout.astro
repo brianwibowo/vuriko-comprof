@@ -1,6 +1,8 @@
 ---
 import SwapLabel from './SwapLabel.astro';
-import { studio } from '../data/studio';
+import { studio, projectPath } from '../data/studio';
+import { projects } from '../data/projects';
+import ProjectCover from './ProjectCover.astro';
 ---
 <div class="at-about-area pt-100">
   <div class="container">
@@ -64,7 +66,9 @@ import { studio } from '../data/studio';
                 <div class="at-about-item anim-zoomin-wrap mb-40">
                   <div class="mb-35">
                     <div class="at-about-thumb fix anim-zoomin">
-                      <img data-speed=".8" src="/assets/imgs/pages/img-3.webp" alt="" width="490" height="445" loading="lazy" decoding="async">
+                      <a class="at-hover-parallax sample" data-parallax-strength="6" href={projectPath(3)} aria-label="Lihat EPIC e-Rubric">
+                        <ProjectCover project={projects[2]} />
+                      </a>
                     </div>
                   </div>
                   <div class="at-about-content">
@@ -81,7 +85,9 @@ import { studio } from '../data/studio';
                   </div>
                   <div class="anim-zoomin-wrap order-1 order-md-2">
                     <div class="at-about-thumb fix anim-zoomin">
-                      <img data-speed=".8" src="/assets/imgs/pages/img-4.webp" alt="" width="490" height="445" loading="lazy" decoding="async">
+                      <a class="at-hover-parallax sample" data-parallax-strength="6" href={projectPath(2)} aria-label="Lihat PlayFunBox">
+                        <ProjectCover project={projects[1]} />
+                      </a>
                     </div>
                   </div>
                 </div>
@@ -93,3 +99,6 @@ import { studio } from '../data/studio';
     </div>
   </div>
 </div>
+<style>
+  .sample { display: block; position: relative; height: 100%; }
+</style>

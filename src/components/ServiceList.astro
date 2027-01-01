@@ -1,16 +1,15 @@
 ---
 import SwapLabel from './SwapLabel.astro';
 import { services } from '../data/services';
+import { serviceImages } from '../data/serviceImages';
 import { facts, number, servicePath } from '../data/studio';
 
 interface Props { ids?: number[] }
 const { ids = services.map((_, index) => index + 1) } = Astro.props;
-const images = [5, 6, 7, 8, 9, 10, 98, 97];
 const items = ids.map(id => ({
   ...services[id - 1],
   id,
-  image: `/assets/imgs/pages/img-${images[id - 1]}.webp`,
-  thumb: `/assets/imgs/pages/img-${images[id - 1]}${id <= 6 ? '-sm' : ''}.webp`,
+  cover: serviceImages(services[id - 1])[0],
 }));
 const [count, label] = facts[0];
 ---
@@ -31,9 +30,10 @@ const [count, label] = facts[0];
         <div class="at-service-content mr-60 mt-20">
           <div class="at-service-sales-wrap at-panel-pin fix p-relative">
             <div class="at-service-img-wrapper image-container" aria-hidden="true">
-              {items.map(service => (
-                <div class="hover-image">
-                  <img class="thumb" src={service.image} alt="" width="537" height="410" loading="lazy" decoding="async" />
+              {items.map(({ cover }) => (
+                <div class:list={['hover-image', { 'project-preview': cover.project }]}
+                  style={cover.project ? { '--preview': `url("${cover.src}")` } : undefined}>
+                  <img class="thumb" src={cover.src} alt="" width="537" height="410" loading="lazy" decoding="async" />
                 </div>
               ))}
             </div>
@@ -53,7 +53,7 @@ const [count, label] = facts[0];
                   <p class="text">{service.summary}</p>
                 </div>
                 <div class="thumb anim-zoomin">
-                  <img src={service.thumb} alt="" width="190" height="115" loading="lazy" decoding="async" />
+                  <img class:list={{ 'project-thumb': service.cover.project }} src={service.cover.src} alt="" width="190" height="115" loading="lazy" decoding="async" />
                 </div>
               </div>
             </a>
@@ -72,10 +72,26 @@ const [count, label] = facts[0];
   #layanan { font-size: 16px; line-height: 1; letter-spacing: normal; }
   .at-service-btn a { text-transform: none; }
   .hover-image:first-child { z-index: 1; }
+  .project-preview { overflow: hidden; background: #002d64; }
+  .project-preview::before {
+    content: "";
+    position: absolute;
+    inset: -12%;
+    background: var(--preview) center / cover;
+    filter: blur(20px);
+    opacity: .58;
+  }
+  .project-preview img.thumb {
+    position: relative;
+    object-fit: contain;
+    padding: 6%;
+    filter: drop-shadow(0 10px 16px rgb(0 15 45 / 30%));
+  }
   .at-service-item { grid-template-columns: auto minmax(0,1fr) minmax(18%,29%); column-gap: clamp(14px,2vw,30px); }
   .at-service-item .content .title { font-size: clamp(30px,2.8vw,50px); line-height: 1.05; letter-spacing: -.05em; overflow-wrap: anywhere; opacity: .65; }
   .at-service-item .content .text { overflow: hidden; }
   .at-service-item .thumb img { aspect-ratio: 190/115; height: auto; }
+  .at-service-item .thumb .project-thumb { object-fit: contain; background: var(--at-neutral-100); }
   .service-link:is(:hover,:focus-visible) .at-service-item :is(.title,.number) { opacity: 1; }
   .service-link:is(:hover,:focus-visible) .at-service-item .content .text { opacity: 1; max-height: 16em; margin-top: 12px; }
   @media (hover: none), (max-width: 991px) {

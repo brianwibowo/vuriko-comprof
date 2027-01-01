@@ -1,0 +1,6 @@
+---
+import { facts } from '../data/studio';
+---
+<dl class="stats-v">
+  {facts.map(([value,label])=><div><dt>{label}</dt><dd>{value}</dd></div>)}
+</dl>

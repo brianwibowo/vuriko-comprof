@@ -1,0 +1,10 @@
+---
+import ProjectPage from '../components/ProjectPage.astro';
+import { projects } from '../data/projects';
+
+// Nomor 1 sampai 6 sudah memiliki rute statis di situs lama.
+export function getStaticPaths() {
+  return projects.slice(6).map((_,i) => ({ params: { id: String(i+7) } }));
+}
+---
+<ProjectPage id={Number(Astro.params.id)} />

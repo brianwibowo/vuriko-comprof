@@ -1,0 +1,39 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Intro from '../../components/Intro.astro';
+import ContactCTA from '../../components/ContactCTA.astro';
+import { guides, type Guide } from '../../data/guides';
+import { projects } from '../../data/projects';
+import { projectPath } from '../../data/studio';
+
+export function getStaticPaths() {
+  return guides.map(guide => ({ params: { slug: guide.slug }, props: { guide } }));
+}
+
+interface Props {
+  guide: Guide;
+}
+const { guide } = Astro.props;
+const { projectId } = guide;
+const project = projectId && projects[projectId - 1];
+---
+<BaseLayout title={guide.title} description={guide.intro}>
+  <Intro label={`Panduan · ${guide.category}`} title={guide.title} description={guide.intro} />
+  <section class="wrap-v section-v">
+    <article class="prose" aria-label={guide.title}>
+      {guide.sections.map(({ heading, text }) => (
+        <section>
+          <h2>{heading}</h2>
+          <p>{text}</p>
+        </section>
+      ))}
+      {project && projectId ? (
+        <p><a class="link-v" href={projectPath(projectId)}>Lihat proyek {project.name} <i class="fa-regular fa-arrow-up-right" aria-hidden="true"></i></a></p>
+      ) : (
+        <p><a class="link-v" href="/archive-4/">Layanan untuk peluncuran <i class="fa-regular fa-arrow-up-right" aria-hidden="true"></i></a></p>
+      )}
+      <a class="link-v" href="/archive-1/">Semua panduan <i class="fa-regular fa-arrow-up-right" aria-hidden="true"></i></a>
+    </article>
+  </section>
+  <ContactCTA />
+</BaseLayout>

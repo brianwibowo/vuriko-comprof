@@ -1,0 +1,29 @@
+---
+import Brand from './Brand.astro';
+import { studio, navigation, explore } from '../data/studio';
+---
+<footer class="site-foot">
+  <div class="wrap-v">
+    <div class="foot-grid">
+      <div>
+        <Brand />
+        <p lang="en">Engineering Ideas into Digital Solutions.</p>
+        <p>{studio.address}</p>
+      </div>
+      <div>
+        <h2>Hubungi kami</h2>
+        <a href={studio.whatsapp}>WhatsApp {studio.phone}</a>
+        <a href={'mailto:'+studio.email}>{studio.email}</a>
+        <a href={studio.instagram}>Instagram @vuriko.studio</a>
+      </div>
+      {[navigation,explore].map((items,i)=><div>
+        <h2>{i ? 'Informasi' : 'Jelajahi'}</h2>
+        {items.map(([label,href])=><a href={href}>{label}</a>)}
+      </div>)}
+    </div>
+    <div class="fine-v">
+      <span>© {new Date().getFullYear()} {studio.legalName}</span>
+      <a href="#atas">Kembali ke atas <i class="fa-regular fa-arrow-up"></i></a>
+    </div>
+  </div>
+</footer>

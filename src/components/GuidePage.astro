@@ -1,0 +1,57 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Intro from './Intro.astro';
+import ContactCTA from './ContactCTA.astro';
+import GuideList from './GuideList.astro';
+import { guides } from '../data/guides';
+import ServiceList from './ServiceList.astro';
+import ProjectGrid from './ProjectGrid.astro';
+
+const topics = ['Semua', 'Perencanaan', 'Pengujian', 'Peluncuran'] as const;
+interface Props {
+  topic: (typeof topics)[number];
+  title: string;
+  description: string;
+  categories?: string[];
+  serviceIds?: number[];
+  projectIds?: number[];
+}
+const { topic, title, description, categories, serviceIds, projectIds } = Astro.props;
+const items = categories ? guides.filter(guide => categories.includes(guide.category)) : guides;
+---
+<BaseLayout title={title} description={description}>
+  <Intro label="Panduan" title={title} description={description} />
+  <section class="wrap-v section-v">
+    <nav class="tabs-v" aria-label="Topik panduan">
+      {topics.map((name, index) => (
+        <a href={`/archive-${index + 1}/`} aria-current={topic === name ? 'page' : undefined}>{name}</a>
+      ))}
+    </nav>
+    <div class="section-heading">
+      <h2>{topic === 'Semua' ? 'Semua panduan' : topic}</h2>
+      {(topic === 'Semua' || topic === 'Perencanaan') && (
+        <a class="link-v" href="/blog-details/">Contoh ringkasan proyek <i class="fa-regular fa-arrow-up-right" aria-hidden="true"></i></a>
+      )}
+    </div>
+    <GuideList items={items} />
+  </section>
+  {serviceIds && (
+    <section class="wrap-v section-v">
+      <div class="section-heading">
+        <h2>Layanan terkait</h2>
+        <a class="link-v" href="/services-1/">Semua layanan <i class="fa-regular fa-arrow-up-right" aria-hidden="true"></i></a>
+      </div>
+      <ServiceList ids={serviceIds} />
+    </section>
+  )}
+  {projectIds && (
+    <section class="wrap-v section-v">
+      <div class="section-heading">
+        <h2>Proyek dalam panduan</h2>
+        <a class="link-v" href="/portfolio-1/">Semua proyek <i class="fa-regular fa-arrow-up-right" aria-hidden="true"></i></a>
+      </div>
+      <ProjectGrid ids={projectIds} />
+    </section>
+  )}
+  <ContactCTA />
+</BaseLayout>

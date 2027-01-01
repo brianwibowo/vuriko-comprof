@@ -1,0 +1,19 @@
+---
+import { guides, type Guide } from '../data/guides';
+import { guidePath } from '../data/studio';
+
+interface Props {
+  items?: Guide[];
+}
+const { items = guides } = Astro.props;
+---
+<div class="cards-v">
+  {items.map(guide => (
+    <a class="entry-v" href={guidePath(guide.slug)}>
+      <span class="eyebrow">{guide.category}</span>
+      <h3>{guide.title}</h3>
+      <p>{guide.intro}</p>
+      <span class="link-v">Baca panduan <i class="fa-regular fa-arrow-up-right" aria-hidden="true"></i></span>
+    </a>
+  ))}
+</div>

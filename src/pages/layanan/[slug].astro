@@ -1,0 +1,50 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Intro from '../../components/Intro.astro';
+import ContactCTA from '../../components/ContactCTA.astro';
+import ProjectGrid from '../../components/ProjectGrid.astro';
+import { services, type Service } from '../../data/services';
+import { number, studio } from '../../data/studio';
+
+export function getStaticPaths() {
+  return services.map((service, index) => ({
+    params: { slug: service.slug },
+    props: { service, id: index + 1 },
+  }));
+}
+
+interface Props {
+  service: Service;
+  id: number;
+}
+
+const { service, id } = Astro.props;
+const message = `Halo Vuriko Studio, saya ingin membahas layanan ${service.name} untuk tim kami.`;
+const contact = `${studio.whatsapp}?text=${encodeURIComponent(message)}`;
+---
+<BaseLayout title={service.name} description={service.summary}>
+  <Intro label={`Layanan ${number(id)}`} title={service.name} description={service.summary}>
+    <a class="link-v" href="/services-1/">Semua layanan <i class="fa-regular fa-arrow-up-right" aria-hidden="true"></i></a>
+  </Intro>
+  <section class="wrap-v section-v">
+    <article class="prose">
+      <h2>Penerapan dalam pekerjaan sehari-hari</h2>
+      {service.paragraphs.map(paragraph => <p>{paragraph}</p>)}
+      <h2>Persiapan diskusi</h2>
+      <p>{service.preparation}</p>
+      <a class="action-v" href={contact}>
+        Bahas lewat WhatsApp <i class="fa-brands fa-whatsapp" aria-hidden="true"></i>
+      </a>
+    </article>
+  </section>
+  {service.projectIds.length > 0 && (
+    <section class="wrap-v section-v">
+      <div class="section-heading">
+        <h2>Proyek terkait</h2>
+        <a class="link-v" href="/portfolio-1/">Semua proyek <i class="fa-regular fa-arrow-up-right" aria-hidden="true"></i></a>
+      </div>
+      <ProjectGrid ids={service.projectIds} />
+    </section>
+  )}
+  <ContactCTA />
+</BaseLayout>

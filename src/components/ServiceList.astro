@@ -1,0 +1,23 @@
+---
+import { services } from '../data/services';
+import { number, servicePath } from '../data/studio';
+
+interface Props {
+  ids?: number[];
+}
+
+const { ids = services.map((_, index) => index + 1) } = Astro.props;
+---
+<div class="service-list">
+  {ids.map(id => {
+    const service = services[id - 1];
+    return (
+      <a href={servicePath(service.slug)}>
+        <span class="num-v">{number(id)}</span>
+        <h3>{service.name}</h3>
+        <p>{service.summary}</p>
+        <i class="fa-regular fa-arrow-up-right" aria-hidden="true"></i>
+      </a>
+    );
+  })}
+</div>

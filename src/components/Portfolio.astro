@@ -1,0 +1,30 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Intro from './Intro.astro';
+import ContactCTA from './ContactCTA.astro';
+import ProjectGrid from './ProjectGrid.astro';
+import { projects } from '../data/projects';
+interface Props { category: string }
+const { category } = Astro.props;
+const categories = ['Semua', 'Riset', 'Pendidikan', 'Layanan publik', 'Kesehatan', 'Bisnis'];
+const descriptions: Record<string,string> = {
+  'Semua': 'Jelajahi 14 proyek yang mencakup karya Vuriko Studio dan pengalaman profesional pendirinya, dari perangkat riset hingga aplikasi bisnis.',
+  'Riset': 'Lihat bagaimana perangkat terhubung mencatat tabungan anak dan bagaimana pendiri Vuriko terlibat dalam riset pertanian cerdas.',
+  'Pendidikan': 'Pengajar menggunakan rubrik digital untuk meninjau hasil belajar. Pengelola pendidikan menghimpun catatan kegiatan sekolah inklusif.',
+  'Layanan publik': 'Dari informasi layanan kelistrikan hingga verifikasi berkas kendaraan, aplikasi membantu warga menemukan layanan dan mengikuti prosesnya.',
+  'Kesehatan': 'Tim akademik membagikan materi edukasi kepada masyarakat. Pengelola layanan psikologi mengatur jadwal konsultasi dari satu dasbor.',
+  'Bisnis': 'Lihat contoh katalog produk, toko daring, portal rekrutmen, dan aplikasi yang membantu petugas mengelola transaksi harian.',
+};
+const ids = projects.flatMap((p,i)=>category === 'Semua'||p.category === category?[i+1]:[]);
+const title = category === 'Semua' ? 'Portofolio proyek' : 'Portofolio · '+category;
+---
+<BaseLayout title={title} description={descriptions[category]}>
+  <Intro label="Karya dan pengalaman" title={title} description={descriptions[category]} />
+  <section class="wrap-v section-v">
+    <nav class="tabs-v" aria-label="Bidang proyek">
+      {categories.map((label,i)=><a href={'/portfolio-'+(i+1)+'/'} aria-current={category===label?'page':undefined}>{label}</a>)}
+    </nav>
+    <ProjectGrid ids={ids} />
+  </section>
+  <ContactCTA />
+</BaseLayout>

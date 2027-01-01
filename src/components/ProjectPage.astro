@@ -1,0 +1,48 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Intro from './Intro.astro';
+import ContactCTA from './ContactCTA.astro';
+import { projects } from '../data/projects';
+import { number, projectPath } from '../data/studio';
+interface Props { id: number }
+const { id } = Astro.props;
+const project = projects[id-1];
+const next = id % projects.length;
+---
+<BaseLayout title={project.name+' — '+project.title} description={project.summary} image={project.image}>
+  <Intro label={'Proyek '+number(id)+' / '+project.category} title={project.name} description={project.title}>
+    <a class="link-v" href="/portfolio-1/"><i class="fa-regular fa-arrow-left"></i> Semua proyek</a>
+  </Intro>
+  <section class="wrap-v section-v">
+    <div class="cards-v">
+      <div>
+        <figure class:list={['shot-v','detail-shot','shot-'+id]}>
+          <img src={project.image} alt={project.alt} />
+        </figure>
+        <dl class="info-v">
+          <div><dt>{project.relation}</dt><dd>{project.organization}</dd></div>
+          <div><dt>Teknologi</dt><dd>{project.technologies.join(', ')}</dd></div>
+        </dl>
+        {project.url && <a class="link-v" href={project.url}>Kunjungi {new URL(project.url).hostname} <i class="fa-regular fa-arrow-up-right"></i></a>}
+      </div>
+      <article>
+        <h2>{project.heading}</h2>
+        <p class="medium-v">{project.summary}</p>
+        {project.paragraphs.map(text => <p>{text}</p>)}
+      </article>
+    </div>
+  </section>
+  <section class="soft-v">
+    <div class="wrap-v section-v">
+      <span class="eyebrow">Proyek berikutnya</span>
+      <h2><a href={projectPath(next+1)}>{projects[next].name} <i class="fa-regular fa-arrow-right"></i></a></h2>
+    </div>
+  </section>
+  <ContactCTA />
+</BaseLayout>
+<style>
+  .detail-shot { height: auto; padding: 5%; }
+  .detail-shot.shot-2 { aspect-ratio: 1; }
+  .detail-shot img { object-fit: contain; }
+  .shot-1,.shot-2 { background: #0c2645; }
+</style>

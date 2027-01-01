@@ -1,31 +1,64 @@
 ---
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import { studio } from '../data/studio';
+
 interface Props {
   title: string;
   description: string;
-  styles: string[];
-  scripts: string[];
+  image?: string;
+  styles?: string[];
+  scripts?: string[];
   theme?: string;
   bodyClass?: string;
+  immersive?: boolean;
+  noindex?: boolean;
+  canonicalPath?: string;
 }
-const { title, description, styles, scripts, theme, bodyClass } = Astro.props;
-const site = Astro.site ? Astro.site.toString().replace(/\/$/, '') : 'https://vuriko.id';
-const canonical = Astro.url.pathname === '/404.html' ? `${site}/404.html` : `${site}${Astro.url.pathname}`;
+const { title, description, styles = [], scripts = [], theme = 'light', bodyClass,
+  image = '/profil/vuriko.jpg', immersive, noindex, canonicalPath } = Astro.props;
+const site = Astro.site ?? new URL('https://vuriko.id/');
+const canonical = new URL(canonicalPath || Astro.url.pathname,site);
+const fullTitle = title.includes('Vuriko Studio') ? title : title + ' — Vuriko Studio';
+const organization = {
+  '@context':'https://schema.org', '@type':'Organization', name:'Vuriko Studio',
+  legalName: studio.legalName, url:site.href, logo:new URL('/profil/logo.png',site).href,
+  telephone:'+6281228984691', email:studio.email, address:studio.address, sameAs:[studio.instagram],
+};
 ---
 <!doctype html>
 <html lang="id" data-bs-theme={theme}>
   <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta http-equiv="x-ua-compatible" content="ie=edge" />
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{fullTitle}</title>
     <meta name="description" content={description} />
-    <meta name="robots" content="index, follow" />
+    {noindex && <meta name="robots" content="noindex, follow" />}
     <link rel="canonical" href={canonical} />
-    <title>{title}</title>
-    <link rel="shortcut icon" type="image/x-icon" href="/assets/imgs/template/logo/favicon.svg" />
-    {styles.map((href) => <link rel="stylesheet" href={href} />)}
+    <meta property="og:locale" content="id_ID" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Vuriko Studio" />
+    <meta property="og:title" content={fullTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={new URL(image,site)} />
+    <link rel="icon" type="image/png" href="/profil/logo.png" />
+    <script type="application/ld+json" set:html={JSON.stringify(organization)} />
+    <script is:inline>
+      try {
+        const theme = localStorage.getItem('theme');
+        if (theme === 'dark' || theme === 'light') document.documentElement.dataset.bsTheme = theme;
+      } catch {}
+    </script>
+    {styles.map(href => <link rel="stylesheet" href={href} />)}
+    <link rel="stylesheet" href="/assets/css/vendors/font-awesome-pro.css" />
+    <link rel="stylesheet" href="/profil/site.css" />
   </head>
-  <body class={bodyClass}>
-    <slot />
-    {scripts.map((src) => src.includes('color-modes') ? <script src={src} is:inline></script> : <script src={src} is:inline defer></script>)}
+  <body id="atas" class:list={[bodyClass, immersive ? 'immersive-v' : 'profile-v']}>
+    <a class="skip-v" href="#main">Lewati ke konten</a>
+    <Header />
+    {immersive ? <slot /> : <main id="main"><slot /></main>}
+    {!immersive && <Footer />}
+    {scripts.map(src => <script src={src} is:inline defer></script>)}
   </body>
 </html>

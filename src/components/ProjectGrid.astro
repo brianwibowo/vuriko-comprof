@@ -1,0 +1,17 @@
+---
+import { projects } from '../data/projects';
+import { projectPath, number } from '../data/studio';
+interface Props { ids?: number[] }
+const { ids = projects.map((_,i)=>i+1) } = Astro.props;
+---
+<div class="project-grid">
+  {ids.map(id => {
+    const project = projects[id - 1];
+    return <a class="work-v" href={projectPath(id)}>
+      <div class:list={['shot-v','shot-'+id]}><img src={project.image} alt={project.alt} /></div>
+      <div class="work-meta"><span>{number(id)} &nbsp; / &nbsp; {project.category}</span><i class="fa-regular fa-arrow-up-right"></i></div>
+      <h3>{project.name}</h3>
+      <p>{project.title}</p>
+    </a>;
+  })}
+</div>

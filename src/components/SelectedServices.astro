@@ -1,0 +1,65 @@
+---
+import { services } from '../data/services';
+
+interface Props {
+  stage: 'scope' | 'prepare';
+}
+const scope = Astro.props.stage === 'scope';
+const questions: Record<string, string> = {
+  'website-dan-e-commerce': 'Apa yang perlu dilakukan pengunjung setelah melihat produk? Apakah mereka menghubungi tim penjualan atau langsung melakukan pemesanan di situs?',
+  'aplikasi-seluler': 'Tugas apa yang paling sering dilakukan petugas melalui ponsel? Bagian mana yang harus tetap bisa dikerjakan saat koneksi terputus?',
+  'aplikasi-desktop': 'Siapa yang menggunakan komputer tersebut? Perangkat apa saja yang harus terhubung saat aplikasi berjalan?',
+  'sistem-informasi': 'Siapa yang mengajukan, memeriksa, dan menyetujui berkas? Apa yang harus terjadi jika petugas meminta perbaikan?',
+  'kecerdasan-buatan-dan-data': 'Keputusan apa yang perlu diambil setelah melihat hasil analisis? Bagaimana tim Anda akan memeriksa ketepatan hasilnya?',
+  'internet-of-things': 'Apa yang diukur oleh perangkat? Seberapa sering aplikasi harus menerima data dan kapan pengguna perlu diberi tahu?',
+  'hosting-domain-dan-server': 'Apakah aplikasi akan memakai domain yang sudah ada? Kapan jumlah pengguna biasanya paling tinggi?',
+  'pemeliharaan-dan-dukungan': 'Gangguan apa yang paling menghambat pekerjaan? Siapa yang akan melaporkan kendala dan memeriksa hasil perbaikannya?',
+};
+---
+<section class="wrap-v section-v" id="rencana">
+  <div data-empty>
+    <h2>Belum ada layanan yang dipilih</h2>
+    <p>Pilih layanan yang ingin dibahas atau ceritakan rencana Anda langsung di halaman kontak.</p>
+    <div class="actions">
+      <a class="action-v" href="/product-archive/">Pilih layanan <i class="fa-regular fa-arrow-right" aria-hidden="true"></i></a>
+      <a class="action-v outline" href="/contact-1/">Buka halaman kontak</a>
+    </div>
+  </div>
+  <div data-selected hidden>
+    <div class="section-heading">
+      <h2>{scope ? 'Pertanyaan untuk tim Anda' : 'Bahan untuk tiap layanan'}</h2>
+      <a class="link-v" href="/product-archive/">Ubah pilihan <i class="fa-regular fa-pen" aria-hidden="true"></i></a>
+    </div>
+    <div class="cards-v">
+      {services.map(service => (
+        <div class="entry-v" data-service={service.slug}>
+          <h3>{service.name}</h3>
+          <p>{scope ? questions[service.slug] : service.preparation}</p>
+        </div>
+      ))}
+    </div>
+    <div class="actions">
+      <a class="action-v" href={scope ? '/product-checkout/' : '/contact-1/'}>
+        {scope ? 'Siapkan bahan diskusi' : 'Tulis pesan di halaman kontak'} <i class="fa-regular fa-arrow-right" aria-hidden="true"></i>
+      </a>
+      {!scope && <a class="action-v outline" href="/product-cart/">Kembali ke lingkup proyek</a>}
+    </div>
+  </div>
+</section>
+
+<script>
+  const plan = document.querySelector<HTMLElement>('#rencana')!;
+  const requested = new URLSearchParams(location.search).getAll('layanan');
+  const selection = new URLSearchParams();
+  for (const row of plan.querySelectorAll<HTMLElement>('[data-service]')) {
+    const slug = row.dataset.service!;
+    if (requested.includes(slug)) selection.append('layanan', slug);
+    else row.remove();
+  }
+  if (selection.has('layanan')) {
+    const content = plan.querySelector<HTMLElement>('[data-selected]')!;
+    for (const link of content.querySelectorAll('a')) link.search = selection.toString();
+    plan.querySelector<HTMLElement>('[data-empty]')!.hidden = true;
+    content.hidden = false;
+  }
+</script>

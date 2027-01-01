@@ -1,0 +1,86 @@
+---
+import Brand from './Brand.astro';
+import { navigation, explore, studio, servicePath, projectPath } from '../data/studio';
+import { projects } from '../data/projects';
+import { services } from '../data/services';
+
+const path = Astro.url.pathname;
+const section = path.split('/')[1].split('-')[0];
+const active = [
+  [''], ['about'], ['services','layanan'], ['portfolio'], ['team'], ['contact'],
+].findIndex(group => group.includes(section));
+const results = [
+  {title:studio.founder, url:'/team-details/', tag:'Pendiri', extra:'CEO'},
+  ...[...navigation, ...explore].map(([title, url]) => ({title, url, tag:'Halaman', extra:''})),
+  ...services.map(s => ({title:s.name, url:servicePath(s.slug), tag:'Layanan', extra:s.summary})),
+  ...projects.map((p,i) => ({title:p.name, url:projectPath(i+1), tag:'Proyek', extra:[p.title,p.category,p.organization,...p.technologies].join(' ')})),
+];
+---
+<header class="site-head">
+  <div class="wrap-v bar-v">
+    <Brand />
+    <nav class="nav-v" aria-label="Utama">
+      {navigation.map(([label,href],i) => <a href={href} class:list={{selected:active===i}} aria-current={path===href?'page':undefined}>{label}</a>)}
+    </nav>
+    <div class="tools-v">
+      <button type="button" data-panel="pencarian" aria-label="Cari di situs"><i class="fa-regular fa-magnifying-glass"></i></button>
+      <button type="button" id="mode-v" aria-label="Mode gelap"><i class="fa-regular fa-moon"></i></button>
+      <button type="button" data-panel="menu-v" aria-label="Buka menu"><i class="fa-regular fa-grid-2"></i></button>
+    </div>
+  </div>
+</header>
+<dialog id="menu-v" class="panel-v" aria-label="Menu">
+  <div class="top-v"><span>Jelajahi Vuriko</span><form method="dialog"><button aria-label="Tutup menu"><i class="fa-regular fa-xmark"></i></button></form></div>
+  <nav aria-label="Semua halaman">
+    {[...navigation, ...explore].map(([label,href]) => <a href={href}>{label}<i class="fa-regular fa-arrow-up-right"></i></a>)}
+  </nav>
+  <a class="action-v" href={studio.whatsapp}>Diskusi lewat WhatsApp <i class="fa-brands fa-whatsapp"></i></a>
+</dialog>
+<dialog id="pencarian" class="panel-v" aria-label="Pencarian situs">
+  <div class="top-v"><label for="query-v">Cari di Vuriko Studio</label><form method="dialog"><button aria-label="Tutup pencarian"><i class="fa-regular fa-xmark"></i></button></form></div>
+  <input type="search" id="query-v" placeholder="Cari layanan, proyek, atau profil tim" autofocus />
+  <nav aria-label="Hasil pencarian">
+    {results.map(r => <a href={r.url} data-key={r.extra}>{r.title} <small>{r.tag}</small></a>)}
+  </nav>
+  <p hidden role="status">Belum ada hasil. Coba kata lain atau <a href="/contact-1/">hubungi kami</a>.</p>
+</dialog>
+<script>
+  const root = document.documentElement;
+  const theme = document.querySelector<HTMLButtonElement>('#mode-v')!;
+  const update = () => {
+    const dark = root.dataset.bsTheme === 'dark';
+    theme.setAttribute('aria-pressed',String(dark));
+    theme.querySelector('i')!.className = dark ? 'fa-regular fa-sun' : 'fa-regular fa-moon';
+  };
+  update();
+  theme.addEventListener('click', () => {
+    root.dataset.bsTheme = root.dataset.bsTheme === 'dark' ? 'light' : 'dark';
+    update();
+    try { localStorage.setItem('theme',root.dataset.bsTheme); } catch {}
+  });
+  const header = document.querySelector('.site-head')!;
+  const sticky = () => header.classList.toggle('stuck',window.scrollY>20);
+  sticky();
+  window.addEventListener('scroll',sticky,{passive:true});
+  document.querySelectorAll<HTMLButtonElement>('[data-panel]').forEach(button => {
+    const panel = document.getElementById(button.dataset.panel!) as HTMLDialogElement;
+    button.addEventListener('click',()=>panel.showModal());
+    panel.addEventListener('click',event => {
+      if (event.target !== panel) return;
+      const { left, top, right, bottom } = panel.getBoundingClientRect();
+      if (event.clientX < left || event.clientX > right || event.clientY < top || event.clientY > bottom) panel.close();
+    });
+  });
+  const query = document.querySelector<HTMLInputElement>('#query-v')!;
+  const links = document.querySelectorAll<HTMLAnchorElement>('#pencarian nav a');
+  query.addEventListener('input',()=>{
+    const terms = query.value.toLowerCase().trim().split(/\s+/);
+    let count = 0;
+    for (const link of links) {
+      const text = (link.textContent+' '+link.dataset.key).toLowerCase();
+      link.hidden = !terms.every(term => text.includes(term));
+      if (!link.hidden) count++;
+    }
+    document.querySelector<HTMLElement>('#pencarian p')!.hidden = count > 0;
+  });
+</script>

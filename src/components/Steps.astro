@@ -1,0 +1,12 @@
+---
+import { steps } from '../data/services';
+import { number } from '../data/studio';
+---
+<ol class="cards-v">
+  {steps.map((step,i)=><li class="entry-v">
+    <span class="num-v">{number(i+1)}</span>
+    <h3>{step.name}</h3>
+    <p>{step.description}</p>
+    <p><strong>Hasil</strong> &nbsp; {step.outcome}</p>
+  </li>)}
+</ol>
